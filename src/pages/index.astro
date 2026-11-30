@@ -138,7 +138,7 @@ import { work, building, prds } from '../data/content.js';
             {site.github && <li><a href={site.github} target="_blank" rel="noopener">GitHub</a></li>}
             <li><a href={site.resume} download>Resume (PDF)</a></li>
           </ul>
-          <p class="finish-note" data-finish-note hidden></p>
+          <p class="finish-note" data-finish-note>Route complete: <b>600</b> points. Thanks for walking all of it.</p>
         </div>
       </section>
     </div>
@@ -172,9 +172,9 @@ import { work, building, prds } from '../data/content.js';
   .runner {
     position: absolute; top: 0; left: 0; right: 0; z-index: 5;
     display: flex; justify-content: center;
-    will-change: transform;
     transition: transform 0.18s linear;
   }
+  .runner:global(.is-moving) { will-change: transform; } /* only while it is actually moving */
   .pop {
     position: absolute; left: 50%; top: -30px; margin-left: -28px;
     padding: 2px 10px; border-radius: 10px;
@@ -265,7 +265,9 @@ import { work, building, prds } from '../data/content.js';
     background: var(--ink); color: var(--paper);
     font-family: var(--display); font-weight: 600; font-size: 16px;
   }
-  .finish-note[hidden] { display: none; }
+  /* Hidden with visibility, not display, so the note's space is always reserved and the page height never changes mid-scroll. */
+  .finish-note { visibility: hidden; }
+  .finish-note.show { visibility: visible; }
   .finish-note b { color: var(--marking); font-weight: 800; }
   .contact { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 28px; font-size: 20px; }
   .contact a { display: inline-flex; align-items: center; min-height: 44px; }
@@ -332,7 +334,7 @@ import { work, building, prds } from '../data/content.js';
 
     const done = reachedCount === total;
     if (finishNote) {
-      finishNote.hidden = !done;
+      finishNote.classList.toggle('show', done);
       if (done) finishNote.innerHTML = `Route complete: <b>${score}</b> points. Thanks for walking all of it.`;
     }
     if (statusEl && reachedCount !== lastAnnounced && reachedCount > 1) {
@@ -346,11 +348,22 @@ import { work, building, prds } from '../data/content.js';
     return el.getBoundingClientRect().top + window.scrollY;
   }
 
+  // Positions only change when the layout does, so measure them once (and again on
+  // resize, font load or content reflow) instead of on every scroll frame.
+  let tops: number[] = [];
+  let roadTop = 0;
+  let pageHeight = 0;
+  function measure() {
+    tops = stops.map((stop) => docTop(stop.querySelector<HTMLElement>('.stop') || stop));
+    roadTop = road ? docTop(road) : 0;
+    pageHeight = document.documentElement.scrollHeight;
+  }
+
   function check() {
     ticking = false;
     const vh = window.innerHeight;
     const y = window.scrollY;
-    const atBottom = vh + y >= document.documentElement.scrollHeight - 4;
+    const atBottom = vh + y >= pageHeight - 4;
     // The reading line starts at the top of the page and settles at mid-screen
     // after half a screen of scrolling, so the walk begins at the Start stop.
     const reading = y + Math.min(y, vh * 0.5);
@@ -358,8 +371,7 @@ import { work, building, prds } from '../data/content.js';
     let newScore = 0;
     let newCount = 0;
     stops.forEach((stop, i) => {
-      const marker = stop.querySelector<HTMLElement>('.stop') || stop;
-      const reached = i === 0 || docTop(marker) <= reading || (atBottom && i === total - 1);
+      const reached = i === 0 || tops[i] <= reading || (atBottom && i === total - 1);
       stop.classList.toggle('reached', reached);
       if (reached) {
         newScore += Number(stop.dataset.points || 0);
@@ -373,11 +385,8 @@ import { work, building, prds } from '../data/content.js';
     announce();
 
     if (runner && road) {
-      const roadTop = docTop(road);
-      const first = stops[0].querySelector<HTMLElement>('.stop');
-      const last = stops[total - 1].querySelector<HTMLElement>('.stop');
-      const startY = first ? docTop(first) - roadTop - 14 : 0;
-      const endY = last ? docTop(last) - roadTop - 14 : road.offsetHeight - 80;
+      const startY = tops[0] - roadTop - 14;
+      const endY = tops[total - 1] - roadTop - 14;
       const target = atBottom ? endY : reading - roadTop - 36;
       const pos = Math.min(Math.max(target, startY), endY);
       runner.style.transform = `translateY(${pos}px)`;
@@ -396,7 +405,15 @@ import { work, building, prds } from '../data/content.js';
     }
   }
 
+  function remeasure() {
+    measure();
+    onScroll();
+  }
+
   window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', onScroll, { passive: true });
+  window.addEventListener('resize', remeasure, { passive: true });
+  window.addEventListener('load', remeasure);
+  if ('ResizeObserver' in window) new ResizeObserver(remeasure).observe(document.querySelector('.stations') as Element);
+  measure();
   check();
 </script>
