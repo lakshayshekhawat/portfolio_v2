@@ -82,7 +82,10 @@ const ogImage = new URL('/og.png', Astro.site);
   }
   .brand { font-weight: 800; font-size: 20px; color: var(--ink); text-decoration: none; }
   nav { display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 16px; }
-  nav a { color: var(--ink); text-decoration: none; }
+  nav a { color: var(--ink); text-decoration: none; position: relative; }
+  /* Invisible hit area: 44px tall without growing the header. */
+  nav a::after, .brand::after { content: ''; position: absolute; inset: -11px -6px; }
+  .brand { position: relative; }
   nav a:hover { text-decoration: underline; }
   nav a[aria-current] { text-decoration: underline; text-decoration-thickness: 3px; text-decoration-color: var(--marking); text-underline-offset: 6px; }
   .score {
