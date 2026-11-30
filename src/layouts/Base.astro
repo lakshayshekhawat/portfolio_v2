@@ -89,6 +89,10 @@ const ogImage = new URL('/og.png', Astro.site);
   .score-num { font-weight: 800; font-size: 20px; color: var(--marking); min-width: 3ch; text-align: right; font-variant-numeric: tabular-nums; }
   @media (max-width: 720px) {
     .score-label { display: none; }
-    nav { gap: 6px 16px; font-size: 15px; }
+    /* One row for brand + score, one row for the nav (was three rows). */
+    .top-inner { gap: 8px 16px; padding-top: 10px; padding-bottom: 10px; }
+    .brand { order: 1; }
+    .score { order: 2; padding: 4px 12px; }
+    nav { order: 3; flex: 0 0 100%; gap: 6px 16px; font-size: 15px; }
   }
 </style>

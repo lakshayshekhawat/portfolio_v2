@@ -16,7 +16,7 @@ import { work, building, prds } from '../data/content.js';
 
     <div class="stations">
       <section id="start" class="station" data-stop data-points="0">
-        <span class="stop stop-start" aria-hidden="true">Start</span>
+        <span class="stop stop-start" aria-hidden="true"></span>
         <div class="hero">
           <div class="hero-text">
             <h1>{site.name}</h1>
@@ -116,10 +116,10 @@ import { work, building, prds } from '../data/content.js';
       </section>
 
       <section id="contact" class="station station-last" data-stop data-points="150">
-        <span class="stop stop-finish" aria-hidden="true">Finish</span>
-        <div class="prose stack-md">
-          <h2 class="finish-title">Got a product problem worth solving? Let's talk.</h2>
-          <p class="soft">I'm in Hyderabad and work with teams anywhere. Off the clock I read, write down ideas, and take long rides.</p>
+        <span class="stop stop-finish" aria-hidden="true"></span>
+        <div class="stack-md">
+          <h2 class="finish-title prose">Got a product problem worth solving? Let's talk.</h2>
+          <p class="soft prose">I'm in Hyderabad and work with teams anywhere. Off the clock I read, write down ideas, and take long rides.</p>
           <ul class="contact">
             <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
             <li><a href={site.phoneHref}>{site.phone}</a></li>
@@ -194,7 +194,12 @@ import { work, building, prds } from '../data/content.js';
     background: var(--paper); color: #56636A; border: 3px solid #56636A;
     transition: background-color 0.3s, color 0.3s, border-color 0.3s;
   }
-  .stop-start, .stop-finish { font-size: 12px; }
+  /* Start and Finish carry no text: the runner stands on them, so a label would be hidden. */
+  .stop-start::after, .stop-finish::after {
+    content: ''; width: 14px; height: 14px; border-radius: 50%; background: #56636A;
+    transition: background-color 0.3s;
+  }
+  :global(.station.reached) > .stop-start::after, :global(.station.reached) > .stop-finish::after { background: var(--ink); }
   .stop-start { top: 28px; }
   :global(.station.reached) > .stop { background: var(--marking); color: var(--ink); border-color: var(--marking); }
 
@@ -239,7 +244,7 @@ import { work, building, prds } from '../data/content.js';
 
   @media (max-width: 720px) {
     .stop { width: 30px; height: 30px; font-size: 14px; border-width: 2px; }
-    .stop-start, .stop-finish { font-size: 0; }
+    .stop-start::after, .stop-finish::after { width: 10px; height: 10px; }
     .runner :global(.runner-svg) { width: 34px; height: 46px; }
     .pop { font-size: 13px; }
     .portrait-frame { width: 220px; height: 252px; }
