@@ -31,7 +31,7 @@ const { frontmatter } = Astro.props;
   .story-head { display: flex; flex-direction: column; gap: 16px; margin: 32px 0 48px; }
   .story-head h1 { font-size: clamp(44px, 7vw, 72px); line-height: 0.98; }
   .kicker { font-family: var(--display); font-size: 16px; color: var(--muted); }
-  .dek { font-size: 23px; line-height: 1.45; color: var(--ink-soft); }
+  .dek { font-size: 23px; line-height: 1.45; color: var(--ink-soft); max-width: 46ch; }
   .result {
     align-self: flex-start;
     padding: 10px 16px; border-radius: 12px;
@@ -45,8 +45,9 @@ const { frontmatter } = Astro.props;
   .tldr dd { margin: 0; font-size: 17px; line-height: 1.5; color: var(--ink-soft); }
   @media (max-width: 600px) { .tldr div { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
   .story-body :global(h2) { font-size: 30px; margin: 44px 0 12px; letter-spacing: -0.01em; }
-  .story-body :global(p) { margin: 0 0 18px; color: var(--ink-soft); }
-  .story-body :global(ul) { margin: 0 0 18px; padding-left: 1.2em; color: var(--ink-soft); }
+  /* Newsreader is narrow: 680px at 19px runs ~90 characters, so cap prose by character count (52ch is about 70 real characters). */
+  .story-body :global(p) { margin: 0 0 18px; color: var(--ink-soft); max-width: 52ch; }
+  .story-body :global(ul) { margin: 0 0 18px; padding-left: 1.2em; color: var(--ink-soft); max-width: 52ch; }
   .story-body :global(li) { margin-bottom: 8px; }
   .story-body :global(strong) { color: var(--ink); }
   .story-body :global(.flow) { margin: 36px 0 40px; padding: 28px; border-radius: 16px; background: #E6EBE5; display: flex; flex-direction: column; align-items: center; }
