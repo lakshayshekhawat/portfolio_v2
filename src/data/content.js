@@ -4,30 +4,34 @@ export const work = [
   {
     slug: 'bots-to-apis',
     title: 'From on-portal automations to APIs',
+    stat: 'About 2x faster',
+    statNote: 'in a sample run, with roughly 40–50% fewer VMs per automation',
     story:
-      "TMS portals started blocking our on-portal automations with CAPTCHAs and restrictions. I proposed moving to their APIs, rated every customer's automations for API readiness, and led the customer side of the migration while engineering built the integrations.",
-    result: 'Automations moved wherever API was the only option or the customer chose it. A sample run got about 2x faster, with roughly 40–50% fewer VMs per automation.',
+      'TMS portals started blocking our on-portal automations with CAPTCHAs and restrictions. I proposed moving to their APIs and led the customer side of the migration.',
   },
   {
     slug: 'pricing-api',
     title: 'One rating API instead of a custom build per shipper',
+    stat: '12 carriers',
+    statNote: 'use the API, and 6 use the extension',
     story:
-      "Shippers with their own APIs each needed a custom quote integration. I proposed one standard rating API instead, then drove a Chrome extension when carriers wanted rates for their own teams.",
-    result: '12 carriers use the API, 6 use the extension.',
+      'Shippers with their own APIs each needed a custom quote integration. I proposed one standard rating API, then drove a Chrome extension when carriers wanted rates for their own teams.',
   },
   {
     slug: 'self-service-rules',
     title: 'Letting customers change their own rules',
+    stat: '40% fewer',
+    statNote: 'rule-change tickets, and changes went from days to real time',
     story:
-      'The same ticket kept coming back: please change my pricing rule. I proposed and designed a wizard so customers make those changes themselves, then drove adoption.',
-    result: 'Rule-change tickets dropped 40%, and changes went from days to real time.',
+      'The same ticket kept coming back: please change my pricing rule. I designed a wizard so customers make those changes themselves, then drove adoption.',
   },
   {
     slug: 'support-on-zendesk',
     title: "Designing a support queue that's fair to every customer",
+    stat: 'Every ticket owned',
+    statNote: 'and customers see live ticket status',
     story:
-      "Tickets lived in shared inboxes, and a few heavy senders crowded out everyone else. I moved the org onto Zendesk and designed activation slots, so customers pick their own priorities and nobody can swamp the queue.",
-    result: 'Customers see live ticket status, and every ticket has a clear owner.',
+      'Tickets lived in shared inboxes, and a few heavy senders crowded out everyone else. I moved the org onto Zendesk and designed activation slots, so customers pick their own priorities.',
   },
 ];
 

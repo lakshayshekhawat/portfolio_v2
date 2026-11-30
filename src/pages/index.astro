@@ -43,11 +43,12 @@ import { work, building, prds } from '../data/content.js';
           {work.map((w) => (
             <article class="story">
               <h3>{w.title}</h3>
-              <p class="soft">{w.story}</p>
-              <p>
-                {w.result && <strong>{w.result} </strong>}
-                <a href={`/work/${w.slug}/`}>Read how it went<span class="sr-only">: {w.title}</span></a>
+              <p class="stat">
+                <span class="stat-fig">{w.stat}</span>
+                <span class="stat-note">{w.statNote}</span>
               </p>
+              <p class="soft">{w.story}</p>
+              <p><a href={`/work/${w.slug}/`}>Read how it went<span class="sr-only">: {w.title}</span></a></p>
             </article>
           ))}
           </div>
@@ -148,7 +149,7 @@ import { work, building, prds } from '../data/content.js';
 <style>
   .wrap-wide { max-width: 1400px; }
   .route { display: flex; gap: var(--road-gap); }
-  .work-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 64px; }
+  .work-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 64px; row-gap: 0; }
   .exp-grid { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 22px 64px; align-items: start; }
   .prd-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 64px; }
   .builds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
@@ -227,7 +228,12 @@ import { work, building, prds } from '../data/content.js';
 
   .stack-lg { display: flex; flex-direction: column; gap: 36px; }
   .stack-md { display: flex; flex-direction: column; gap: 22px; }
-  .story { display: flex; flex-direction: column; gap: 8px; }
+  /* Each card spans four rows of the grid (title, figure, story, link) so figures line up across a row. */
+  .story { display: grid; grid-template-rows: subgrid; grid-row: span 4; row-gap: 8px; padding-bottom: 40px; }
+  /* The result leads the card: a big figure, then a muted line saying what it measures. */
+  .stat { display: flex; flex-direction: column; gap: 2px; margin: 2px 0 6px; }
+  .stat-fig { font-family: var(--display); font-weight: 800; font-size: clamp(34px, 4vw, 44px); line-height: 1.05; letter-spacing: -0.02em; color: var(--ink); }
+  .stat-note { font-size: 17px; line-height: 1.4; color: var(--muted); }
 
   .build {
     display: flex; flex-direction: column; gap: 8px; padding: 16px 0 0;
