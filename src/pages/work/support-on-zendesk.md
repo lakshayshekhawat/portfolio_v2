@@ -1,6 +1,6 @@
 ---
 layout: ../../layouts/Story.astro
-title: Designing a support queue that's fair to every customer
+title: From shared inboxes to one organized, fair support queue
 kicker: Support operations at AVRL
 description: Moving the whole organisation from shared Gmail inboxes to Zendesk, and designing the rules that decide which work gets done first.
 result: Every ticket tracked with a clear owner, live status for customers, and no single customer able to swamp the team.
@@ -8,7 +8,7 @@ tldr:
   - label: Problem
     text: Requests lived in shared inboxes, customers couldn't see their status, and a few heavy senders crowded out everyone else.
   - label: My call
-    text: Move the whole org to Zendesk with type-based routing, and give each customer activation slots so they choose their own priorities.
+    text: Move the whole org from shared inboxes to Zendesk, so every request and build ticket sits in one place with type-based routing, then add activation slots so customers choose their own priorities.
   - label: Result
     text: Live ticket status for customers, a clear owner for every ticket, and no single customer able to swamp the team.
 ---
@@ -25,7 +25,7 @@ Requests weren't getting lost, but nothing was organised, and that hurt in three
 - **Coordinators did the sorting by hand.** They tracked every open request across a busy inbox and separated build requests from logic updates before anything reached an engineer.
 - **The queue wasn't fair.** With no limit on requests, a few customers sent far more than everyone else. Their tickets crowded out the rest and overloaded the team.
 
-The first two are tooling problems. The third is a product problem: deciding whose work gets done first.
+The first two are about organizing the work: one place, one owner and a visible status for every request. The third is deciding whose work gets done first.
 
 ## Who did what
 
@@ -81,5 +81,6 @@ These are process outcomes. I didn't measure them as numbers, so I describe them
 
 ## What I learned
 
+- Getting every request into one place, with an owner and a visible status, had to come before any fairness rule could work.
 - A queue is a product. Who gets served first is a design decision, and leaving it undecided means the loudest customer decides.
 - Giving customers a choice about priority works better than making the choice for them.

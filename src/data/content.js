@@ -27,11 +27,11 @@ export const work = [
   },
   {
     slug: 'support-on-zendesk',
-    title: "Designing a support queue that's fair to every customer",
+    title: 'From shared inboxes to one organized, fair support queue',
     stat: 'Every ticket owned',
     statNote: 'and customers see live ticket status',
     story:
-      'Tickets lived in shared inboxes, and a few heavy senders crowded out everyone else. I moved the org onto Zendesk and designed activation slots, so customers pick their own priorities.',
+      'Requests lived in shared inboxes, with no status for customers and sorting done by hand. I moved the org onto Zendesk, then designed activation slots so no customer can crowd out the rest.',
   },
 ];
 
