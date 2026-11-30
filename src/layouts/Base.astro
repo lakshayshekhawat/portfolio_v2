@@ -52,10 +52,13 @@ const ogImage = new URL('/og.png', Astro.site);
           <a href={site.resume} download>Resume</a>
         </nav>
         {showScore && (
-          <div class="score" aria-hidden="true">
-            <span class="score-num" data-score>0</span>
-            <span class="score-label" data-score-label>points · 0 of 5 stops reached</span>
-          </div>
+          <>
+            <div class="score" aria-hidden="true">
+              <span class="score-num" data-score>0</span>
+              <span class="score-label" data-score-label>points · 0 of 5 stops reached</span>
+            </div>
+            <p class="sr-only" role="status" aria-live="polite" data-score-status></p>
+          </>
         )}
       </div>
     </header>
@@ -81,6 +84,7 @@ const ogImage = new URL('/og.png', Astro.site);
   nav { display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 16px; }
   nav a { color: var(--ink); text-decoration: none; }
   nav a:hover { text-decoration: underline; }
+  nav a[aria-current] { text-decoration: underline; text-decoration-thickness: 3px; text-decoration-color: var(--marking); text-underline-offset: 6px; }
   .score {
     display: flex; align-items: center; gap: 10px;
     padding: 6px 14px; border-radius: 12px; background: var(--ink); color: var(--paper);

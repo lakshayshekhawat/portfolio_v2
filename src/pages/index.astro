@@ -126,6 +126,7 @@ import { work, building, prds } from '../data/content.js';
             {site.github && <li><a href={site.github} target="_blank" rel="noopener">GitHub</a></li>}
             <li><a href={site.resume} download>Resume (PDF)</a></li>
           </ul>
+          <p class="finish-note" data-finish-note hidden></p>
         </div>
       </section>
     </div>
@@ -237,6 +238,13 @@ import { work, building, prds } from '../data/content.js';
   .prd-line { font-size: 17px; color: var(--muted); }
 
   .finish-title { font-size: clamp(38px, 5.5vw, 56px); line-height: 1; letter-spacing: -0.025em; }
+  .finish-note {
+    align-self: flex-start; padding: 6px 14px; border-radius: 10px;
+    background: var(--ink); color: var(--paper);
+    font-family: var(--display); font-weight: 600; font-size: 16px;
+  }
+  .finish-note[hidden] { display: none; }
+  .finish-note b { color: var(--marking); font-weight: 800; }
   .contact { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 28px; font-size: 20px; }
 
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -280,6 +288,34 @@ import { work, building, prds } from '../data/content.js';
   }
 
   const road = document.querySelector<HTMLElement>('.road');
+  const statusEl = document.querySelector<HTMLElement>('[data-score-status]');
+  const finishNote = document.querySelector<HTMLElement>('[data-finish-note]');
+  let lastAnnounced = -1;
+
+  // Screen readers and the nav get the same progress the road shows: the current stop,
+  // plus a short "route complete" note once the Finish stop is reached.
+  function announce() {
+    const current = stops[Math.max(reachedCount - 1, 0)];
+    const link = Array.from(document.querySelectorAll<HTMLElement>('nav a')).reverse()
+      .find((a) => {
+        const id = (a.getAttribute('href') || '').split('#')[1];
+        const st = id && document.getElementById(id);
+        return st && stops.includes(st as HTMLElement) && (st as HTMLElement).classList.contains('reached');
+      });
+    document.querySelectorAll('nav a[aria-current]').forEach((a) => a.removeAttribute('aria-current'));
+    if (link) link.setAttribute('aria-current', 'location');
+
+    const done = reachedCount === total;
+    if (finishNote) {
+      finishNote.hidden = !done;
+      if (done) finishNote.innerHTML = `Route complete: <b>${score}</b> points. Thanks for walking all of it.`;
+    }
+    if (statusEl && reachedCount !== lastAnnounced && reachedCount > 1) {
+      const title = (current.querySelector('h2')?.textContent?.trim() || '').replace(/[.]+$/, '');
+      statusEl.textContent = `Stop ${reachedCount - 1} of ${total - 1}: ${title}. ${score} points.`;
+    }
+    lastAnnounced = reachedCount;
+  }
 
   function docTop(el: HTMLElement) {
     return el.getBoundingClientRect().top + window.scrollY;
@@ -309,6 +345,7 @@ import { work, building, prds } from '../data/content.js';
     score = newScore;
     reachedCount = newCount;
     render();
+    announce();
 
     if (runner && road) {
       const roadTop = docTop(road);
