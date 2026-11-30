@@ -46,7 +46,7 @@ import { work, building, prds } from '../data/content.js';
               <p class="soft">{w.story}</p>
               <p>
                 {w.result && <strong>{w.result} </strong>}
-                <a href={`/work/${w.slug}/`}>Read how it went<span class="sr">: {w.title}</span></a>
+                <a href={`/work/${w.slug}/`}>Read how it went<span class="sr-only">: {w.title}</span></a>
               </p>
             </article>
           ))}
@@ -151,11 +151,10 @@ import { work, building, prds } from '../data/content.js';
   .work-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 64px; }
   .exp-grid { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 22px 64px; align-items: start; }
   .prd-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 64px; }
-  .builds { max-width: none !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
-  .lede, .hint { max-width: 640px !important; }
+  .builds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
   @media (max-width: 1000px) {
     .work-grid, .exp-grid, .prd-list { grid-template-columns: minmax(0, 1fr); }
-    .builds { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)) !important; }
+    .builds { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
   }
 
   .road {
@@ -217,8 +216,8 @@ import { work, building, prds } from '../data/content.js';
 
   .hero { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 40px; padding: 32px 0 24px; }
   .hero-text { flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 22px; }
-  .lede { font-size: clamp(22px, 2.6vw, 28px); line-height: 1.35; max-width: 560px; }
-  .hint { font-size: 18px; max-width: 560px; }
+  .lede { font-size: clamp(22px, 2.6vw, 28px); line-height: 1.35; max-width: 640px; }
+  .hint { font-size: 18px; max-width: 640px; }
   .actions { display: flex; flex-wrap: wrap; gap: 12px; }
   .hero-art { flex: 1 1 240px; display: flex; justify-content: center; }
   .portrait-frame {
@@ -230,7 +229,6 @@ import { work, building, prds } from '../data/content.js';
   .stack-md { display: flex; flex-direction: column; gap: 22px; }
   .story { display: flex; flex-direction: column; gap: 8px; }
 
-  .builds { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; max-width: 900px; }
   .build {
     display: flex; flex-direction: column; gap: 8px; padding: 16px 0 0;
     border-top: 2px solid var(--ink);
@@ -247,7 +245,7 @@ import { work, building, prds } from '../data/content.js';
   @media (max-width: 720px) { .timeline li { grid-template-columns: minmax(0, 1fr); } }
   .build h3 { font-size: 21px; }
   .build p { font-size: 17px; line-height: 1.55; }
-  .status { font-size: 15px !important; color: var(--status); }
+  .build .status { font-size: 15px; color: var(--status); }
 
   .prd-list { list-style: none; margin: 0; padding: 0; }
   .prd-list li { border-bottom: 1px solid var(--line); }
@@ -273,8 +271,6 @@ import { work, building, prds } from '../data/content.js';
   .contact a { display: inline-flex; align-items: center; min-height: 44px; }
   .story > p:last-child a { position: relative; white-space: nowrap; }
   .story > p:last-child a::after { content: ''; position: absolute; inset: -13px -4px; }
-
-  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
   @media (max-width: 720px) {
     .stop { width: 30px; height: 30px; font-size: 14px; border-width: 2px; }
