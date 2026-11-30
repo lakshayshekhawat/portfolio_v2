@@ -22,8 +22,7 @@ import { work, building, prds } from '../data/content.js';
             <h1>{site.name}</h1>
             <p class="lede">{site.role}</p>
             <p class="muted hint">
-              Scroll to walk the route. Each stop is a level, and each one you reach adds to the score.
-              Or skip the game and grab the resume.
+              Scroll to walk the route. Every stop you reach adds points.
             </p>
             <div class="actions">
               <a class="btn btn-solid" href={site.resume} download>Download resume</a>
@@ -269,7 +268,7 @@ import { work, building, prds } from '../data/content.js';
 
   function render() {
     if (scoreEl) scoreEl.textContent = String(score);
-    if (labelEl) labelEl.textContent = `points, ${Math.max(reachedCount - 1, 0)} of ${total - 1} stops`;
+    if (labelEl) labelEl.textContent = `points · ${Math.max(reachedCount - 1, 0)} of ${total - 1} stops reached`;
   }
 
   function showPop(points: number) {
