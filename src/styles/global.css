@@ -4,6 +4,12 @@
   --ink-soft: #34424A;
   --muted: #4A575B;
   --line: #C9D1CB;
+  --line-strong: #B9C4BE;
+  --waypoint: #56636A;
+  --surface-soft: #E6EBE5;
+  --surface-deep: #DDE4DA;
+  --highlight: #FBE7A1;
+  --ink-deep: #0F1A1D;
   --road: #2C3438;
   --marking: #F2C230;
   --link: #2F5DAA;
@@ -62,7 +68,7 @@ p { margin: 0; }
   text-decoration: none; border: 2px solid var(--ink);
 }
 .btn-solid { background: var(--ink); color: var(--paper); }
-.btn-solid:hover { background: #0f1a1d; color: var(--paper); }
+.btn-solid:hover { background: var(--ink-deep); color: var(--paper); }
 .btn-line { color: var(--ink); }
 .btn-line:hover { background: var(--ink); color: var(--paper); }
 

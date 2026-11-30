@@ -203,12 +203,12 @@ import { work, building, prds } from '../data/content.js';
     width: 44px; height: 44px; border-radius: 50%;
     display: flex; align-items: center; justify-content: center;
     font-family: var(--display); font-weight: 800; font-size: 18px;
-    background: var(--paper); color: #56636A; border: 3px solid #56636A;
+    background: var(--paper); color: var(--waypoint); border: 3px solid var(--waypoint);
     transition: background-color 0.3s, color 0.3s, border-color 0.3s;
   }
   /* Start and Finish carry no text: the runner stands on them, so a label would be hidden. */
   .stop-start::after, .stop-finish::after {
-    content: ''; width: 14px; height: 14px; border-radius: 50%; background: #56636A;
+    content: ''; width: 14px; height: 14px; border-radius: 50%; background: var(--waypoint);
     transition: background-color 0.3s;
   }
   :global(.station.reached) > .stop-start::after, :global(.station.reached) > .stop-finish::after { background: var(--ink); }
@@ -223,7 +223,7 @@ import { work, building, prds } from '../data/content.js';
   .hero-art { flex: 1 1 240px; display: flex; justify-content: center; }
   .portrait-frame {
     width: 280px; height: 320px; border-radius: 140px 140px 20px 20px;
-    background: #DDE4DA; display: flex; align-items: flex-end; justify-content: center; overflow: hidden;
+    background: var(--surface-deep); display: flex; align-items: flex-end; justify-content: center; overflow: hidden;
   }
 
   .stack-lg { display: flex; flex-direction: column; gap: 36px; }

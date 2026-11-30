@@ -51,15 +51,15 @@ const { frontmatter } = Astro.props;
   .story-body :global(ul) { margin: 0 0 18px; padding-left: 1.2em; color: var(--ink-soft); max-width: 52ch; }
   .story-body :global(li) { margin-bottom: 8px; }
   .story-body :global(strong) { color: var(--ink); }
-  .story-body :global(.flow) { margin: 36px 0 40px; padding: 28px; border-radius: 16px; background: #E6EBE5; display: flex; flex-direction: column; align-items: center; }
+  .story-body :global(.flow) { margin: 36px 0 40px; padding: 28px; border-radius: 16px; background: var(--surface-soft); display: flex; flex-direction: column; align-items: center; }
   .story-body :global(.flow-step) { background: var(--card); border: 2px solid var(--line); border-radius: 12px; padding: 10px 16px; text-align: center; font-family: var(--display); font-weight: 700; font-size: 17px; line-height: 1.3; color: var(--ink); max-width: 320px; width: 100%; }
   .story-body :global(.flow-step span) { display: block; font-family: var(--body); font-weight: 400; font-size: 15px; color: var(--muted); margin-top: 2px; }
   .story-body :global(.flow-key) { background: var(--road); border-color: var(--road); color: var(--paper); }
-  .story-body :global(.flow-key span) { color: #C9D1CB; }
+  .story-body :global(.flow-key span) { color: var(--line); }
   .story-body :global(.flow-arrow) { width: 2px; height: 26px; background: var(--road); position: relative; margin-bottom: 6px; }
   .story-body :global(.flow-arrow::after) { content: ''; position: absolute; left: 50%; bottom: -6px; transform: translateX(-50%); border: 6px solid transparent; border-top-color: var(--road); border-bottom: 0; }
   .story-body :global(.flow-branches) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; width: 100%; }
-  .story-body :global(.flow-branch) { display: flex; flex-direction: column; align-items: center; padding: 14px; border: 2px dashed #B9C4BE; border-radius: 14px; }
+  .story-body :global(.flow-branch) { display: flex; flex-direction: column; align-items: center; padding: 14px; border: 2px dashed var(--line-strong); border-radius: 14px; }
   .story-body :global(.flow-tag) { font-family: var(--display); font-weight: 700; font-size: 14px; color: var(--ink); background: var(--marking); border-radius: 8px; padding: 3px 10px; margin-bottom: 12px; text-align: center; }
   .story-body :global(.flow figcaption) { margin-top: 18px; font-size: 16px; color: var(--ink-soft); text-align: center; max-width: 520px; }
   @media (max-width: 700px) { .story-body :global(table) { display: block; overflow-x: auto; font-size: 15px; } .story-body :global(th), .story-body :global(td) { min-width: 120px; } }
@@ -69,8 +69,8 @@ const { frontmatter } = Astro.props;
   .story-body :global(td) { padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); color: var(--ink-soft); vertical-align: top; }
   .story-body :global(td:first-child) { color: var(--ink); font-weight: 500; }
   .story-body :global(.table-wrap) { overflow-x: auto; }
-  .story-body :global(.flow-tag-muted) { background: #D7DED9; }
+  .story-body :global(.flow-tag-muted) { background: var(--surface-deep); }
   .story-body :global(.flow figcaption a) { color: var(--link); }
   @media (max-width: 600px) { .story-body :global(table) { font-size: 14px; display: block; overflow-x: auto; } }
-  .story-body :global(mark) { background: #FBE7A1; color: var(--ink); padding: 0 3px; border-radius: 3px; }
+  .story-body :global(mark) { background: var(--highlight); color: var(--ink); padding: 0 3px; border-radius: 3px; }
 </style>
