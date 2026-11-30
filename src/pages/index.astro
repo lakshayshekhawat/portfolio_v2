@@ -54,63 +54,75 @@ import { work, building, prds } from '../data/content.js';
         </div>
       </section>
 
-      <section id="now" class="station" data-stop data-points="100">
-        <span class="stop" aria-hidden="true">2</span>
-        <div class="stack-md">
-          <div class="prose stack-md">
-            <h2>What I'm building now</h2>
-            <p class="soft">Side projects, built with AI coding tools. Each one runs on my laptop today.</p>
-          </div>
-          <div class="builds">
-            {building.map((b) => (
-              <article class="build">
-                <h3>{b.title}</h3>
-                <p class="soft">{b.what}</p>
-                <p class="status">{b.next}</p>
-                {b.repo && <a href={b.repo}>Code on GitHub</a>}
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
       <section id="experience" class="station" data-stop data-points="100">
-        <span class="stop" aria-hidden="true">3</span>
+        <span class="stop" aria-hidden="true">2</span>
         <div class="stack-md">
           <h2>How I got here</h2>
           <div class="exp-grid">
-          <p class="soft">
-            I studied computer science at LNMIIT and started out writing code: as a front-end developer at{' '}
-            <strong>DailyObjects</strong>, I built parts of their e-commerce site in Angular and ran A/B tests on the UI.
-            At <strong>BYJU'S</strong> I crossed to the business side as a Business Development Associate in sales, and
-            learned how customers actually decide to buy. Then came <strong>Flyhomes</strong>, where I guided US home buyers
-            from onboarding to closing, first as a Process Associate and then as a Client Success Consultant. In 2023 I
-            joined <strong>AVRL</strong> as a Technical Delivery Manager, became Product Owner for UI automations a year
-            later, and since March 2025 I've owned API automations.
-          </p>
-          <p class="soft">
-            I work across Jira, Confluence, Monday.com, Zendesk, Postman and Figma, and I'm comfortable in REST APIs,
-            webhooks, OAuth, SQL and Python when a spec needs checking.
-          </p>
+            <ol class="timeline">
+              <li>
+                <span class="where">AVRL</span>
+                <span class="what">Technical Delivery Manager from 2023, Product Owner for UI automations from 2024, and Product Owner for API automations since March 2025.</span>
+              </li>
+              <li>
+                <span class="where">Flyhomes</span>
+                <span class="what">Process Associate, then Client Success Consultant. Guided US home buyers from onboarding to closing.</span>
+              </li>
+              <li>
+                <span class="where">BYJU'S</span>
+                <span class="what">Business Development Associate in sales. Learned how customers actually decide to buy.</span>
+              </li>
+              <li>
+                <span class="where">DailyObjects</span>
+                <span class="what">Front-end developer. Built parts of the e-commerce site in Angular and ran A/B tests on the UI.</span>
+              </li>
+              <li>
+                <span class="where">LNMIIT</span>
+                <span class="what">Studied computer science.</span>
+              </li>
+            </ol>
+            <div class="stack-md">
+              <h3>Tools</h3>
+              <p class="soft">
+                I work across Jira, Confluence, Monday.com, Zendesk, Postman and Figma, and I'm comfortable in REST APIs,
+                webhooks, OAuth, SQL and Python when a spec needs checking.
+              </p>
+            </div>
           </div>
         </div>
       </section>
 
-      <section id="prds" class="station" data-stop data-points="100">
-        <span class="stop" aria-hidden="true">4</span>
-        <div class="stack-md">
-          <h2>Product thinking on paper</h2>
-          <p class="soft">Course work: PRDs from the Rethink Systems PM program, 2024.</p>
-          <ul class="prd-list">
-            {prds.map((p) => (
-              <li>
-                <a href={p.href} target="_blank" rel="noopener">
-                  <span class="prd-title">{p.title}</span>
-                  <span class="prd-line">{p.line}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
+      <section id="more" class="station" data-stop data-points="200">
+        <span class="stop" aria-hidden="true">3</span>
+        <div class="stack-lg">
+          <h2>Projects and course work</h2>
+          <div class="stack-md">
+            <h3>Building now</h3>
+            <p class="soft">Side projects, built with AI coding tools. Each one runs on my laptop today.</p>
+            <div class="builds">
+              {building.map((b) => (
+                <article class="build">
+                  <h3>{b.title}</h3>
+                  <p class="soft">{b.what}</p>
+                  <p class="status">{b.next}</p>
+                  {b.repo && <a href={b.repo}>Code on GitHub</a>}
+                </article>
+              ))}
+            </div>
+          </div>
+          <div class="stack-md">
+            <h3>PRDs from the Rethink Systems PM program, 2024</h3>
+            <ul class="prd-list">
+              {prds.map((p) => (
+                <li>
+                  <a href={p.href} target="_blank" rel="noopener">
+                    <span class="prd-title">{p.title}</span>
+                    <span class="prd-line">{p.line}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </section>
 
@@ -220,9 +232,19 @@ import { work, building, prds } from '../data/content.js';
 
   .builds { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; max-width: 900px; }
   .build {
-    display: flex; flex-direction: column; gap: 8px; padding: 20px;
-    border-radius: 14px; background: var(--card); border: 2px dashed #B9C4BE;
+    display: flex; flex-direction: column; gap: 8px; padding: 16px 0 0;
+    border-top: 2px solid var(--ink);
   }
+
+  .timeline { list-style: none; margin: 0; padding: 0; }
+  .timeline li {
+    display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 4px 24px;
+    padding: 14px 0; border-bottom: 1px solid var(--line);
+  }
+  .timeline li:first-child { padding-top: 0; }
+  .timeline .where { font-family: var(--display); font-weight: 700; font-size: 20px; color: var(--ink); }
+  .timeline .what { color: var(--ink-soft); }
+  @media (max-width: 720px) { .timeline li { grid-template-columns: minmax(0, 1fr); } }
   .build h3 { font-size: 21px; }
   .build p { font-size: 17px; line-height: 1.55; }
   .status { font-size: 15px !important; color: var(--status); }
