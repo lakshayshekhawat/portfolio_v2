@@ -35,13 +35,12 @@ export const work = [
   },
 ];
 
-// The shipped side project, shown above "Building now" with a looping clip of its dashboard.
+// Side projects. The shipped one leads, with a looping clip of its dashboard; the others follow as cards.
 export const featured = {
   title: 'Job-hunt copilot',
   status: 'Shipped and running daily',
   what: 'Every morning at 09:06, four AI agents search my job-alert emails, Indeed, job boards and company career pages. A fifth agent scores each role for fit, and the best ones land in a Google Sheet with the resume to send.',
-  dashboard: 'So I can tell whether a run worked without reading logs, I built a dashboard: each agent sits at a desk in a pixel-art office and shows working, done, partial or failed, with a week of history.',
-  call: 'I wrote a PRD before building and kept the dashboard to one question: did today’s run work? Job lists and applying stay in the Sheet.',
+  dashboard: 'I wrote a short PRD first and scoped the dashboard to one question: did today’s run work? Each agent sits at a desk in a pixel-art office and shows working, done, partial or failed, with a week of history. Job lists and applying stay in the Sheet.',
   video: '/media/job-hunt-copilot.mp4',
   poster: '/media/job-hunt-copilot.webp',
   caption: 'The dashboard during a run, with sample data. Agents type at their desks, walk to Main once they finish, then one agent’s results open.',
@@ -50,12 +49,14 @@ export const featured = {
 export const building = [
   {
     title: 'Training dashboard',
+    status: 'In progress',
     what: 'Pulls Apple Health data into one view of my gym progress.',
     next: 'Working on: the data sync',
     repo: '',
   },
   {
     title: 'Ticket-to-LLM extension',
+    status: 'In progress',
     what: 'A Chrome extension that copies a whole support-ticket thread so an LLM can draft the reply.',
     next: 'Working on: drafting replies to routine tickets',
     repo: '',
