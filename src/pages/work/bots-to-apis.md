@@ -21,13 +21,13 @@ AVRL automates bidding for US freight carriers. Each automation connects a carri
 
 TMS providers started pushing back: CAPTCHAs, restrictions on automated activity, some blocking automated access outright. On those platforms, customers had no way to keep their automations running, and a carrier without its automation can lose a lot of business.
 
-When the blocking started, I looked at what each TMS offered instead. Several had launched APIs and were asking customers to use them. I proposed that we move to those APIs, and the CTO approved it.
+When the blocking started, I researched what each TMS offered instead. Several had launched APIs and were asking customers to use them. I proposed that we move to those APIs, and the CTO approved it.
 
 ## Who did what
 
 | | Role in the migration |
 | --- | --- |
-| **Me** | Proposed the move, built the readiness framework, set the order customers were approached in, ran every customer and TMS-vendor conversation, decided on minor workarounds, and monitored automations after go-live |
+| **Me** | Proposed the move, built the readiness framework, prioritised the migration order, ran every customer and TMS-vendor conversation, decided on minor workarounds, and monitored automations after go-live |
 | **Engineering** | Built the API integrations and the workarounds we agreed |
 | **CTO** | Approved the migration and decided anything that changed the product for everyone |
 | **Customers and TMS vendors** | Granted API access, shared documentation and agreed changes to the customer's logic |
@@ -42,7 +42,7 @@ Before contacting a customer, I compared their automation logic with what the TM
 | Partially compatible | Some requirements needed a different field, a workaround or a logic change | Agree the changes with the customer, then migrate |
 | Not compatible | Required functionality wasn't available through the API | Keep it on-portal for now, where the TMS still allowed it |
 
-TMSs that were blocking automations came first, because those customers would lose their automations otherwise. Within that, high-volume customers went first: they had the most to gain, and they exposed API gaps early enough to fix them for everyone else.
+I prioritised by risk first, then value. TMSs that were blocking automations came first, because those customers would lose their automations otherwise. Within that, high-volume customers went first: they had the most to gain, and they exposed API gaps early enough to fix them for everyone else.
 
 ## When the API fell short
 

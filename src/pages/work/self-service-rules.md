@@ -23,7 +23,7 @@ Every rule change was a support ticket. A customer wrote in, someone on our team
 
 ## The insight
 
-Looking across the ticket queue, I saw bidding and pricing rule changes coming up again and again. The customers already knew exactly what they wanted. The only thing between them and the change was a decision tree that only our team could safely edit.
+Reviewing the ticket queue by request type, I found bidding and pricing rule changes among the most frequent requests. The customers already knew exactly what they wanted. The only thing between them and the change was a decision tree that only our team could safely edit.
 
 ## Who did what
 

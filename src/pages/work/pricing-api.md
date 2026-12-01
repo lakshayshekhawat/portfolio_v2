@@ -67,7 +67,7 @@ As long as a request arrives in the standard structure, a rate comes back. Behin
 | --- | --- |
 | One standard format instead of adapting to each shipper | We stopped bending to every shipper's API. The cost moved to the customer: some carriers had to build middleware to translate their shippers' requests. That they did it anyway was the clearest sign the product solved a real problem |
 | Run the carrier's existing rules and pricing engine, not a new pricing model | Rates came from the carrier's own rules and pricing engine, so carriers could trust them. It also meant the API was only as good as each carrier's rules |
-| Start with specific use cases, not a general platform | A narrow first version, widened only as real requests came in |
+| Scope the first version to specific use cases, not a general platform | A narrow MVP, widened only as real requests came in |
 | Build the Chrome extension on the same API | When carriers asked to use the rates internally, their account managers got one-click rates without us maintaining a second pricing path |
 
 ## How the extension came about
