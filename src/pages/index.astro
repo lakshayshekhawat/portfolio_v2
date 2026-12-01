@@ -68,7 +68,7 @@ import { work, featured, building, prds } from '../data/content.js';
             <ol class="timeline">
               <li>
                 <span class="where">AVRL</span>
-                <span class="what">Technical Delivery Manager from 2023, Product Owner for UI automations from 2024, and Product Owner for API automations since March 2025.</span>
+                <span class="what">Product Owner for API automations since March 2025: about 50 customers and about 50 customer builds a month (roughly $450K a year in billed build work), delivered with 2 engineers. Before that, Product Owner for UI automations, the company's only customer-facing product at the time, leading a 12-engineer team while retention rose from 70% to 90%. Joined in 2023 as Technical Delivery Manager.</span>
               </li>
               <li>
                 <span class="where">Flyhomes</span>
@@ -88,7 +88,11 @@ import { work, featured, building, prds } from '../data/content.js';
               </li>
             </ol>
             <div class="stack-md">
-              <h3>Tools</h3>
+              <h3>How I work</h3>
+              <p class="soft">
+                Day to day I prioritise the roadmap, write requirements and user stories, run sprints and UAT with
+                engineering, and keep customers, vendors and leadership aligned.
+              </p>
               <p class="soft">
                 I work across Jira, Confluence, Monday.com, Zendesk, Postman and Figma, and I'm comfortable in REST APIs,
                 webhooks, OAuth, SQL and Python when a spec needs checking.
@@ -125,10 +129,10 @@ import { work, featured, building, prds } from '../data/content.js';
           <div class="builds">
             {building.map((b) => (
               <article class="build">
-                <p class="chip">{b.status}</p>
+                <p class="chip chip-shipped">{b.status}</p>
                 <h3>{b.title}</h3>
                 <p class="soft">{b.what}</p>
-                <p class="status">{b.next}</p>
+                <p class="soft">{b.detail}</p>
                 {b.repo && <a href={b.repo}>Code on GitHub</a>}
               </article>
             ))}
@@ -294,7 +298,7 @@ import { work, featured, building, prds } from '../data/content.js';
     background: var(--surface-deep); color: var(--ink);
     font-family: var(--display); font-weight: 700; font-size: 14px; line-height: 1.6;
   }
-  .feature-text .chip-shipped { background: var(--highlight); }
+  .chip.chip-shipped { background: var(--highlight); }
   .feature-media { margin: 0; display: flex; flex-direction: column; gap: 10px; }
   .clip { position: relative; border: 2px solid var(--ink); border-radius: 12px; overflow: hidden; background: var(--surface-soft); }
   .clip video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
@@ -310,8 +314,6 @@ import { work, featured, building, prds } from '../data/content.js';
 
   .build h3 { font-size: 21px; }
   .build p { font-size: 17px; line-height: 1.55; }
-  .build .status { font-size: 15px; color: var(--status); }
-
   .prd-list { list-style: none; margin: 0; padding: 0; }
   .prd-list li { border-bottom: 1px solid var(--line); }
   .prd-list a {

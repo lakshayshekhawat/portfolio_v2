@@ -46,19 +46,20 @@ export const featured = {
   caption: 'The dashboard during a run, with sample data. Agents type at their desks, walk to Main once they finish, then one agent’s results open.',
 };
 
+// Each card: the problem first, then what I built, then the decision that mattered.
 export const building = [
   {
     title: 'Training dashboard',
-    status: 'In progress',
-    what: 'Pulls Apple Health data into one view of my gym progress.',
-    next: 'Working on: the data sync',
+    status: 'Shipped and in use',
+    what: 'Apple Health showed my stats, but not what I actually did: which exercises, runs and swims, and how hard. I log every session first, then combine it with my Apple Health data, so one view shows weekly volume, PRs and trends.',
+    detail: 'Each week an LLM reviews the full picture against adaptive training rules, so the plan for next week responds to how this one went.',
     repo: '',
   },
   {
     title: 'Ticket-to-LLM extension',
-    status: 'In progress',
-    what: 'A Chrome extension that copies a whole support-ticket thread so an LLM can draft the reply.',
-    next: 'Working on: drafting replies to routine tickets',
+    status: 'Shipped and used in my support work',
+    what: 'At AVRL I answered the same customer questions again and again. Macros and templates helped, but every reply still needed tailoring to the customer and the situation. I built a Chrome extension that turns a ticket thread into a draft reply.',
+    detail: 'Two rules from day one: customer data is removed before anything reaches the LLM, and I review every draft before it goes to a customer.',
     repo: '',
   },
 ];
