@@ -59,7 +59,7 @@ export const building = [
     title: 'Ticket-to-LLM extension',
     status: 'Shipped and used in my support work',
     what: 'At AVRL I answered the same customer questions again and again. Macros and templates helped, but every reply still needed tailoring to the customer and the situation. I built a Chrome extension that turns a ticket thread into a draft reply.',
-    detail: 'Two rules from day one: customer data is removed before anything reaches the LLM, and I review every draft before it goes to a customer.',
+    detail: 'Two rules from day one: no customer-specific data is ever shared with the LLM, only the generic question behind the ticket, and I review every draft before it goes to a customer.',
     repo: '',
   },
 ];
