@@ -35,13 +35,19 @@ export const work = [
   },
 ];
 
+// The shipped side project, shown above "Building now" with a looping clip of its dashboard.
+export const featured = {
+  title: 'Job-hunt copilot',
+  status: 'Shipped and running daily',
+  what: 'Every morning at 09:06, four AI agents search my job-alert emails, Indeed, job boards and company career pages. A fifth agent scores each role for fit, and the best ones land in a Google Sheet with the resume to send.',
+  dashboard: 'So I can tell whether a run worked without reading logs, I built a dashboard: each agent sits at a desk in a pixel-art office and shows working, done, partial or failed, with a week of history.',
+  call: 'I wrote a PRD before building and kept the dashboard to one question: did today’s run work? Job lists and applying stay in the Sheet.',
+  video: '/media/job-hunt-copilot.mp4',
+  poster: '/media/job-hunt-copilot.webp',
+  caption: 'The dashboard during a run, with sample data. Agents type at their desks, walk to Main once they finish, then one agent’s results open.',
+};
+
 export const building = [
-  {
-    title: 'Job-hunt copilot',
-    what: 'Finds roles every morning, scores each against my resume, and tailors the resume for the best fits.',
-    next: 'Working on: moving it off my laptop',
-    repo: '',
-  },
   {
     title: 'Training dashboard',
     what: 'Pulls Apple Health data into one view of my gym progress.',

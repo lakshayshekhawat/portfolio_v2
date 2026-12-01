@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import Portrait from '../components/Portrait.astro';
 import Runner from '../components/Runner.astro';
 import { site } from '../data/site.js';
-import { work, building, prds } from '../data/content.js';
+import { work, featured, building, prds } from '../data/content.js';
 ---
 <Base showScore>
   <div class="wrap wrap-wide route">
@@ -102,6 +102,24 @@ import { work, building, prds } from '../data/content.js';
         <span class="stop" aria-hidden="true">3</span>
         <div class="stack-lg">
           <h2>Projects and course work</h2>
+          <article class="feature">
+            <div class="feature-text">
+              <p class="feature-status">{featured.status}</p>
+              <h3>{featured.title}</h3>
+              <p class="soft">{featured.what}</p>
+              <p class="soft">{featured.dashboard}</p>
+              <p class="feature-call"><b>My call:</b> {featured.call}</p>
+            </div>
+            <figure class="feature-media">
+              <div class="clip">
+                <video data-clip muted loop playsinline preload="metadata" width="1280" height="720" poster={featured.poster}>
+                  <source src={featured.video} type="video/mp4" />
+                </video>
+                <button class="clip-toggle" type="button" data-clip-toggle>Play<span class="sr-only"> the dashboard clip</span></button>
+              </div>
+              <figcaption class="muted">{featured.caption}</figcaption>
+            </figure>
+          </article>
           <div class="stack-md">
             <h3>Building now</h3>
             <p class="soft">Side projects, built with AI coding tools. Each one runs on my laptop today.</p>
@@ -264,6 +282,32 @@ import { work, building, prds } from '../data/content.js';
   .timeline .where { font-family: var(--display); font-weight: 700; font-size: 20px; color: var(--ink); }
   .timeline .what { color: var(--ink-soft); }
   @media (max-width: 720px) { .timeline li { grid-template-columns: minmax(0, 1fr); } }
+  /* The shipped side project: a static card (no link), text beside a looping clip of its dashboard. */
+  .feature {
+    display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 28px 36px; align-items: center;
+    padding: 26px; background: var(--card); border: 2px solid var(--ink); border-radius: 16px;
+  }
+  .feature-text { display: flex; flex-direction: column; gap: 12px; }
+  .feature-text p { font-size: 17px; line-height: 1.55; max-width: 62ch; }
+  .feature-text .feature-status {
+    align-self: flex-start; padding: 2px 10px; border-radius: 8px;
+    background: var(--highlight); color: var(--ink);
+    font-family: var(--display); font-weight: 700; font-size: 14px;
+  }
+  .feature-call { padding-top: 12px; border-top: 1px solid var(--line); color: var(--ink); }
+  .feature-media { margin: 0; display: flex; flex-direction: column; gap: 10px; }
+  .clip { position: relative; border: 2px solid var(--ink); border-radius: 12px; overflow: hidden; background: var(--surface-soft); }
+  .clip video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+  .clip-toggle {
+    position: absolute; right: 10px; bottom: 10px; min-width: 44px; min-height: 44px; padding: 0 14px;
+    border: 2px solid var(--ink); border-radius: 10px; background: var(--card); color: var(--ink);
+    font-family: var(--display); font-weight: 700; font-size: 15px; cursor: pointer;
+  }
+  .clip-toggle:hover { background: var(--ink); color: var(--paper); }
+  .feature-media figcaption { font-size: 15px; line-height: 1.45; }
+  @media (max-width: 1000px) { .feature { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 720px) { .feature { padding: 20px 18px; } }
+
   .build h3 { font-size: 21px; }
   .build p { font-size: 17px; line-height: 1.55; }
   .build .status { font-size: 15px; color: var(--status); }
@@ -443,4 +487,27 @@ import { work, building, prds } from '../data/content.js';
   if ('ResizeObserver' in window) new ResizeObserver(remeasure).observe(document.querySelector('.stations') as Element);
   measure();
   check();
+
+  // Featured clip: loops only while on screen, never starts by itself under reduced motion,
+  // and the button pauses or plays it (WCAG 2.2.2).
+  const clip = document.querySelector<HTMLVideoElement>('[data-clip]');
+  const clipBtn = document.querySelector<HTMLButtonElement>('[data-clip-toggle]');
+  if (clip && clipBtn) {
+    let wanted = !reduce;
+    const label = () => {
+      clipBtn.innerHTML = `${clip.paused ? 'Play' : 'Pause'}<span class="sr-only"> the dashboard clip</span>`;
+    };
+    clip.addEventListener('play', label);
+    clip.addEventListener('pause', label);
+    clipBtn.addEventListener('click', () => {
+      wanted = clip.paused;
+      if (wanted) clip.play().catch(() => {});
+      else clip.pause();
+    });
+    new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting && wanted) clip.play().catch(() => {});
+      else clip.pause();
+    }).observe(clip);
+    label();
+  }
 </script>
