@@ -15,6 +15,16 @@ const pageTitle = title ? `${title} | ${site.name}` : `${site.name}, Product Man
 const onWork = Astro.url.pathname.startsWith('/work/');
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL('/og.png', Astro.site);
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.name,
+  alternateName: 'Lakshay Shekhawat',
+  jobTitle: 'Product Manager',
+  url: new URL('/', Astro.site).href,
+  address: { '@type': 'PostalAddress', addressLocality: 'Hyderabad', addressCountry: 'IN' },
+  sameAs: [site.linkedin, site.github].filter(Boolean),
+};
 ---
 <!doctype html>
 <html lang="en">
@@ -26,6 +36,7 @@ const ogImage = new URL('/og.png', Astro.site);
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta name="theme-color" content="#1D2B2F" />
+    <script type="application/ld+json" set:html={JSON.stringify(person)} />
 
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonical} />
