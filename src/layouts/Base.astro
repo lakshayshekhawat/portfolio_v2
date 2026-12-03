@@ -12,6 +12,7 @@ interface Props {
 }
 const { title, description = site.description, showScore = false } = Astro.props;
 const pageTitle = title ? `${title} | ${site.name}` : `${site.name}, Product Manager`;
+const onWork = Astro.url.pathname.startsWith('/work/');
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL('/og.png', Astro.site);
 ---
@@ -45,7 +46,7 @@ const ogImage = new URL('/og.png', Astro.site);
       <div class="wrap top-inner">
         <a class="brand" href="/">{site.shortName}</a>
         <nav aria-label="Main">
-          <a href="/#work">Work</a>
+          <a href="/#work" aria-current={onWork ? 'page' : undefined}>Work</a>
           <a href="/#experience">About</a>
           <a href="/#more">Side projects</a>
           <a href="/#contact">Contact</a>
@@ -55,6 +56,7 @@ const ogImage = new URL('/og.png', Astro.site);
           <>
             <div class="score" aria-hidden="true">
               <span class="score-num" data-score>0</span>
+              <span class="score-unit">pts</span>
               <span class="score-label" data-score-label>points · 0 of 4 stops reached</span>
             </div>
             <p class="sr-only" role="status" aria-live="polite" data-score-status></p>
@@ -81,7 +83,7 @@ const ogImage = new URL('/og.png', Astro.site);
     font-family: var(--display);
   }
   .brand { font-weight: 800; font-size: 20px; color: var(--ink); text-decoration: none; }
-  nav { display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 16px; }
+  nav { display: flex; flex-wrap: wrap; gap: 14px 22px; font-size: 16px; }
   nav a { color: var(--ink); text-decoration: none; position: relative; }
   /* Invisible hit area: 44px tall without growing the header. */
   nav a::after, .brand::after { content: ''; position: absolute; inset: -11px -6px; }
@@ -94,12 +96,19 @@ const ogImage = new URL('/og.png', Astro.site);
     font-size: 15px; line-height: 1.2;
   }
   .score-num { font-weight: 800; font-size: 20px; color: var(--marking); min-width: 3ch; text-align: right; font-variant-numeric: tabular-nums; }
+  .score-unit { display: none; font-size: 13px; }
   @media (max-width: 720px) {
     .score-label { display: none; }
+    .score-unit { display: inline; }
+    .score-num { min-width: 0; }
     /* One row for brand + score, one row for the nav (was three rows). */
     .top-inner { gap: 8px 16px; padding-top: 10px; padding-bottom: 10px; }
     .brand { order: 1; }
     .score { order: 2; padding: 4px 12px; }
-    nav { order: 3; flex: 0 0 100%; gap: 6px 16px; font-size: 15px; }
+    nav { order: 3; flex: 0 0 100%; gap: 14px 16px; font-size: 15px; }
+  }
+  /* 360px phones: keep all five links on one row. */
+  @media (max-width: 400px) {
+    nav { column-gap: 12px; font-size: 14.5px; }
   }
 </style>
