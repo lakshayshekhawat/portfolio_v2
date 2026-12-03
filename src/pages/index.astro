@@ -125,7 +125,7 @@ import { work, featured, building, prds } from '../data/content.js';
                 <video data-clip muted loop playsinline preload="metadata" width="1280" height="720" poster={featured.poster}>
                   <source src={featured.video} type="video/mp4" />
                 </video>
-                <button class="clip-toggle" type="button" data-clip-toggle>Play<span class="sr-only"> the dashboard clip</span></button>
+                <button class="clip-toggle" type="button" data-clip-toggle><span data-clip-label>Play</span><span class="sr-only"> the dashboard clip</span></button>
               </div>
               <figcaption class="muted">{featured.caption}</figcaption>
             </figure>
@@ -169,7 +169,7 @@ import { work, featured, building, prds } from '../data/content.js';
             {site.github && <li><a href={site.github} target="_blank" rel="noopener">GitHub</a></li>}
             <li><a href={site.resume} download>Resume (PDF)</a></li>
           </ul>
-          <p class="finish-note" data-finish-note>Route complete: <b>600</b> points. Thanks for walking all of it.</p>
+          <p class="finish-note" data-finish-note>Route complete: <b data-finish-score>600</b> points. Thanks for walking all of it.</p>
         </div>
       </section>
     </div>
@@ -394,6 +394,7 @@ import { work, featured, building, prds } from '../data/content.js';
   const road = document.querySelector<HTMLElement>('.road');
   const statusEl = document.querySelector<HTMLElement>('[data-score-status]');
   const finishNote = document.querySelector<HTMLElement>('[data-finish-note]');
+  const finishScore = document.querySelector<HTMLElement>('[data-finish-score]');
   let lastAnnounced = -1;
 
   // Screen readers and the nav get the same progress the road shows: the current stop,
@@ -412,9 +413,11 @@ import { work, featured, building, prds } from '../data/content.js';
     const done = reachedCount === total;
     if (finishNote) {
       finishNote.classList.toggle('show', done);
-      if (done) finishNote.innerHTML = `Route complete: <b>${score}</b> points. Thanks for walking all of it.`;
+      if (done && finishScore) finishScore.textContent = String(score);
     }
-    if (statusEl && reachedCount !== lastAnnounced && reachedCount > 1) {
+    if (statusEl && reachedCount !== lastAnnounced && reachedCount <= 1 && lastAnnounced > 1) {
+      statusEl.textContent = `Back at the start. ${score} points.`;
+    } else if (statusEl && reachedCount !== lastAnnounced && reachedCount > 1) {
       const title = (current.querySelector('h2')?.textContent?.trim() || '').replace(/[.]+$/, '');
       statusEl.textContent = `Stop ${reachedCount - 1} of ${total - 1}: ${title}. ${score} points.`;
     }
@@ -482,15 +485,20 @@ import { work, featured, building, prds } from '../data/content.js';
     }
   }
 
+  // Re-measuring is not scrolling: re-check the position without animating the runner's legs.
   function remeasure() {
     measure();
-    onScroll();
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(check);
+    }
   }
 
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', remeasure, { passive: true });
   window.addEventListener('load', remeasure);
-  if ('ResizeObserver' in window) new ResizeObserver(remeasure).observe(document.querySelector('.stations') as Element);
+  const stationsEl = document.querySelector('.stations');
+  if (stationsEl && 'ResizeObserver' in window) new ResizeObserver(remeasure).observe(stationsEl);
   measure();
   check();
 
@@ -498,10 +506,11 @@ import { work, featured, building, prds } from '../data/content.js';
   // and the button pauses or plays it (WCAG 2.2.2).
   const clip = document.querySelector<HTMLVideoElement>('[data-clip]');
   const clipBtn = document.querySelector<HTMLButtonElement>('[data-clip-toggle]');
-  if (clip && clipBtn) {
+  const clipLabel = document.querySelector<HTMLElement>('[data-clip-label]');
+  if (clip && clipBtn && clipLabel) {
     let wanted = !reduce;
     const label = () => {
-      clipBtn.innerHTML = `${clip.paused ? 'Play' : 'Pause'}<span class="sr-only"> the dashboard clip</span>`;
+      clipLabel.textContent = clip.paused ? 'Play' : 'Pause';
     };
     clip.addEventListener('play', label);
     clip.addEventListener('pause', label);
