@@ -61,7 +61,7 @@ APIs rarely returned everything the portal showed. For each gap I worked through
 - **Not every new build should be an API.** Where a TMS only allows API, new builds use it. Where both still work, the customer chooses between API and on-portal.
 - **Most carriers had never used an API.** I joined their calls and emails with TMS vendors and got credentials in place before engineering started, so engineering time went on building, not chasing access.
 
-<figure class="flow">
+<figure class="flow" role="img" aria-label="Two ways an API is used. Outgoing API, this migration: our automation runs on a hosted VM, the TMS API returns the loads, and the automation decides and bids using the customer's logic. Incoming API, instant quoting: a shipper's system sends a load to our endpoint, which needs no VM, and a quote is returned in the same call.">
   <div class="flow-branches">
     <div class="flow-branch">
       <div class="flow-tag">Outgoing API: this migration</div>
