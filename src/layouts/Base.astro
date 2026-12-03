@@ -11,7 +11,7 @@ interface Props {
   showScore?: boolean;
 }
 const { title, description = site.description, showScore = false } = Astro.props;
-const pageTitle = title ? `${title} | ${site.name}` : `${site.name}, Product Owner`;
+const pageTitle = title ? `${title} | ${site.name}` : `${site.name}, Product Manager`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL('/og.png', Astro.site);
 ---

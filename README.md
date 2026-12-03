@@ -4,7 +4,7 @@ My portfolio, live at **[allaboutlakshay.netlify.app](https://allaboutlakshay.ne
 
 ![Home page](public/og.png)
 
-I'm a Product Owner who builds B2B API and integration products for US freight. The site walks through that work as a route: scroll down and a small version of me walks the road, each section is a stop, and every stop you reach adds to a score. Scroll back up and the score comes back down. If you'd rather skip the game, the resume is one click from the top.
+I'm a Product Manager who builds B2B SaaS, API and integration products. The site walks through that work as a route: scroll down and a small version of me walks the road, each section is a stop, and every stop you reach adds to a score. Scroll back up and the score comes back down. If you'd rather skip the game, the resume is one click from the top.
 
 **What's on it:** four stories of things I've shipped, the side projects I'm building now, and the PRDs I wrote in my product management program.
 
