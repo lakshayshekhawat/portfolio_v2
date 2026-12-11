@@ -11,6 +11,11 @@ tldr:
     text: Let customers make the change themselves through a guided wizard, and treat adoption as part of the launch.
   - label: Result
     text: Rule-change tickets dropped 40%, and changes went from days to real time.
+shows:
+  - Discovery from the ticket queue, turning a repeat request into a product
+  - Designing for non-technical users, with a guided wizard instead of raw logic
+  - Treating adoption as part of the launch
+  - Careful attribution, with retention shown as context rather than a claim
 ---
 
 ## Context

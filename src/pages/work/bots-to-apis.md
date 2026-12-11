@@ -11,6 +11,12 @@ tldr:
     text: I checked what each TMS offered instead, proposed moving to their APIs, and rated every automation for API readiness before asking any customer to move.
   - label: Result
     text: Automations moved wherever API was the only option or the customer chose it. Runs got about 2x faster, each VM carries 5–6 automations instead of about 3, and API Automations now serves about 50 customers across 12 TMSs on outgoing API and 8 on incoming.
+shows:
+  - Spotting a risk early and proposing the way out, before customers lost their automations
+  - Prioritising by risk first, then value
+  - Planning a migration with customers, vendors and engineering, one readiness check at a time
+  - Weighing trade-offs openly, such as paid API access against staying on-portal
+  - Reporting results with the evidence behind each one
 ---
 
 ## Context

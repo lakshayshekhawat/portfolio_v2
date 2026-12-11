@@ -11,6 +11,11 @@ tldr:
     text: Move the whole org from shared inboxes to Zendesk, so every request and build ticket sits in one place with type-based routing, then add activation slots so customers choose their own priorities.
   - label: Result
     text: Live ticket status for customers, a clear owner for every ticket, and no single customer able to swamp the team.
+shows:
+  - Moving a whole organisation onto a new workflow
+  - Designing for fairness, so customers set their own priorities and no one swamps the queue
+  - Hands-on setup: I configured Zendesk and its Monday.com link myself
+  - Being clear about evidence, describing outcomes I didn't measure rather than inventing numbers
 ---
 
 ## Context

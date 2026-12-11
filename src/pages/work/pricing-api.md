@@ -11,6 +11,11 @@ tldr:
     text: One standard request and response, running each carrier's own rules and pricing engine. Customers adapt to us, not the other way round.
   - label: Result
     text: 12 carriers rate loads through it, some built middleware to adopt it, and 6 use a Chrome extension I drove when carriers asked for internal access.
+shows:
+  - Standardising instead of building a custom integration for every customer
+  - Scoping a narrow MVP and widening it only as real requests came in
+  - Platform thinking, with a second product (the extension) built on the same API
+  - Reading adoption as the signal, when carriers built their own middleware to use it
 ---
 
 ## Context

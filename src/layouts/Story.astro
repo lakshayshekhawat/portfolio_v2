@@ -19,6 +19,14 @@ const { frontmatter } = Astro.props;
     <div class="story-body">
       <slot />
     </div>
+    {frontmatter.shows && (
+      <section class="shows" aria-labelledby="shows-title">
+        <h2 id="shows-title">What this shows</h2>
+        <ul>
+          {frontmatter.shows.map((item) => (<li>{item}</li>))}
+        </ul>
+      </section>
+    )}
     <p class="back back-end"><a href="/#work">Back to the route</a></p>
   </article>
 </Base>
@@ -29,6 +37,12 @@ const { frontmatter } = Astro.props;
   .back { font-family: var(--display); font-size: 16px; }
   .back a { display: inline-flex; align-items: center; min-height: 44px; }
   .back-end { margin-top: 56px; }
+  /* Closing summary: the PM skills this story is evidence for, in the same card style as the TL;DR. */
+  .shows { margin-top: 48px; padding: 22px 24px; border-radius: 14px; background: var(--card); border: 2px solid var(--line); border-top: 4px solid var(--marking); }
+  .shows h2 { font-size: 26px; margin-bottom: 12px; }
+  .shows ul { margin: 0; padding-left: 1.2em; color: var(--ink-soft); max-width: 52ch; }
+  .shows li { margin-bottom: 6px; }
+  .shows li::marker { color: var(--ink); }
   .story-head { display: flex; flex-direction: column; gap: 16px; margin: 32px 0 48px; }
   .story-head h1 { font-size: clamp(44px, 7vw, 72px); line-height: 0.98; }
   .kicker { font-family: var(--display); font-size: 16px; color: var(--muted); }
