@@ -135,24 +135,26 @@ import { proof, work, featured, building, prds } from '../data/content.js';
             <h2>Side <span class="hl">projects</span></h2>
             <p class="soft prose">Tools I build for my own problems, with AI coding tools.</p>
           </div>
-          <article class="feature">
-            <div class="feature-text">
-              <p class="chip chip-shipped">{featured.status}</p>
-              <h3>{featured.title}</h3>
-              <p class="soft">{featured.what}</p>
-              <p class="soft">{featured.dashboard}</p>
-              {featured.repo && <a class="repo-link" href={featured.repo} target="_blank" rel="noopener noreferrer">Code on GitHub (public edition)</a>}
-            </div>
-            <figure class="feature-media">
-              <div class="clip">
-                <video data-clip muted loop playsinline preload="metadata" width="1280" height="720" poster={featured.poster}>
-                  <source src={featured.video} type="video/mp4" />
-                </video>
-                <button class="clip-toggle" type="button" data-clip-toggle><span data-clip-label>Play</span><span class="sr-only"> the dashboard clip</span></button>
+          {featured.map((f) => (
+            <article class="feature">
+              <div class="feature-text">
+                <p class="chip chip-shipped">{f.status}</p>
+                <h3>{f.title}</h3>
+                <p class="soft">{f.what}</p>
+                <p class="soft">{f.detail}</p>
+                {f.repo && <a class="repo-link" href={f.repo} target="_blank" rel="noopener noreferrer">{f.repoLabel}<span class="sr-only">: {f.title}</span></a>}
               </div>
-              <figcaption class="muted">{featured.caption}</figcaption>
-            </figure>
-          </article>
+              <figure class="feature-media">
+                <div class="clip" data-clip-box>
+                  <video muted loop playsinline preload="metadata" width="1280" height="720" poster={f.poster}>
+                    <source src={f.video} type="video/mp4" />
+                  </video>
+                  <button class="clip-toggle" type="button"><span data-clip-label>Play</span><span class="sr-only"> the {f.title} clip</span></button>
+                </div>
+                <figcaption class="muted">{f.caption}</figcaption>
+              </figure>
+            </article>
+          ))}
           <div class="builds">
             {building.map((b) => (
               <article class="build">
@@ -206,10 +208,10 @@ import { proof, work, featured, building, prds } from '../data/content.js';
   .work-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; row-gap: 0; }
   .exp-grid { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 22px 64px; align-items: start; }
   .prd-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 64px; }
-  .builds { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  /* Fills the row: one card spans the full width, two or more share it. */
+  .builds { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 20px; }
   @media (max-width: 1000px) {
     .work-grid, .exp-grid, .prd-list { grid-template-columns: minmax(0, 1fr); }
-    .builds { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
   }
 
   .road {
@@ -329,7 +331,7 @@ import { proof, work, featured, building, prds } from '../data/content.js';
   .stat-fig { font-family: var(--display); font-weight: 800; font-size: clamp(34px, 4vw, 44px); line-height: 1.05; letter-spacing: -0.02em; color: var(--ink); }
   .stat-note { font-size: 17px; line-height: 1.4; color: var(--muted); }
 
-  /* Smaller side-project cards: same frame as the featured card, no clip yet. */
+  /* Smaller side-project cards: same frame as the featured cards, without a clip. */
   .build {
     display: flex; flex-direction: column; gap: 10px; padding: 22px 24px;
     background: var(--card); border: 2px solid var(--ink); border-radius: 16px;
@@ -348,7 +350,7 @@ import { proof, work, featured, building, prds } from '../data/content.js';
   .timeline .role b { font-weight: 700; }
   .timeline .desc { margin-top: 6px; }
   @media (max-width: 720px) { .timeline li { grid-template-columns: minmax(0, 1fr); } }
-  /* The shipped side project: a static card (no link), text beside a looping clip of its dashboard. */
+  /* Side projects with a clip: text (and a code link) beside a looping clip. */
   .feature {
     display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 28px 36px; align-items: center;
     padding: 26px; background: var(--card); border: 2px solid var(--ink); border-radius: 16px;
@@ -376,7 +378,7 @@ import { proof, work, featured, building, prds } from '../data/content.js';
 
   .repo-link { display: inline-flex; align-items: center; min-height: 44px; align-self: flex-start; }
   .build h3 { font-size: 21px; }
-  .build p { font-size: 17px; line-height: 1.55; }
+  .build p { font-size: 17px; line-height: 1.55; max-width: 70ch; }
   .prd-list { list-style: none; margin: 0; padding: 0; }
   .prd-list li { border-bottom: 1px solid var(--line); }
   .prd-list a {
@@ -561,12 +563,13 @@ import { proof, work, featured, building, prds } from '../data/content.js';
   measure();
   check();
 
-  // Featured clip: loops only while on screen, never starts by itself under reduced motion,
-  // and the button pauses or plays it (WCAG 2.2.2).
-  const clip = document.querySelector<HTMLVideoElement>('[data-clip]');
-  const clipBtn = document.querySelector<HTMLButtonElement>('[data-clip-toggle]');
-  const clipLabel = document.querySelector<HTMLElement>('[data-clip-label]');
-  if (clip && clipBtn && clipLabel) {
+  // Side-project clips: each loops only while on screen, never starts by itself under reduced motion,
+  // and its button pauses or plays it (WCAG 2.2.2).
+  document.querySelectorAll<HTMLElement>('[data-clip-box]').forEach((box) => {
+    const clip = box.querySelector('video');
+    const clipBtn = box.querySelector('button');
+    const clipLabel = box.querySelector<HTMLElement>('[data-clip-label]');
+    if (!clip || !clipBtn || !clipLabel) return;
     let wanted = !reduce;
     const label = () => {
       clipLabel.textContent = clip.paused ? 'Play' : 'Pause';
@@ -583,5 +586,5 @@ import { proof, work, featured, building, prds } from '../data/content.js';
       else clip.pause();
     }).observe(clip);
     label();
-  }
+  });
 </script>

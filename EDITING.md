@@ -9,7 +9,7 @@
 | Colours and fonts | `src/styles/global.css` |
 | Resume PDF | `public/Lakshay_Resume_Product_Manager.pdf` (keep the name, or update `site.js`) |
 | Link-preview image | `public/og.png` |
-| Side-project clip and poster | `public/media/job-hunt-copilot.mp4`, `.webp` (sample data only) |
+| Side-project clips and posters | `public/media/job-hunt-copilot.*`, `public/media/hybrid-coach.*` (sample data only) |
 
 ## Deploy
 

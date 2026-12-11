@@ -43,28 +43,35 @@ export const work = [
   },
 ];
 
-// Side projects. The shipped one leads, with a looping clip of its dashboard; the others follow as cards.
-export const featured = {
-  title: 'Job-hunt copilot',
-  status: 'Shipped and running daily',
-  what: 'Every morning at 09:06, four AI agents search my job-alert emails, Indeed, job boards and company career pages. A fifth agent scores each role for fit, and the best ones land in a Google Sheet with the resume to send.',
-  dashboard: 'I wrote a short PRD first and scoped the dashboard to one question: did today’s run work? Each agent sits at a desk in a pixel-art office and shows working, done, partial or failed, with a week of history. Job lists and applying stay in the Sheet.',
-  video: '/media/job-hunt-copilot.mp4',
-  poster: '/media/job-hunt-copilot.webp',
-  caption: 'The dashboard during a run, with sample data. Agents type at their desks, walk to Main once they finish, then one agent’s results open.',
-  // Public edition: same dashboard and agent briefs, with personal data removed.
-  repo: 'https://github.com/lakshayshekhawat/personal-dashboard-public',
-};
+// Side projects with a clip: wide cards, text beside a looping clip. Clips use sample data only.
+export const featured = [
+  {
+    title: 'Job-hunt copilot',
+    status: 'Shipped and running daily',
+    what: 'Every morning at 09:06, four AI agents search my job-alert emails, Indeed, job boards and company career pages. A fifth agent scores each role for fit, and the best ones land in a Google Sheet with the resume to send.',
+    detail: 'I wrote a short PRD first and scoped the dashboard to one question: did today’s run work? Each agent sits at a desk in a pixel-art office and shows working, done, partial or failed, with a week of history. Job lists and applying stay in the Sheet.',
+    video: '/media/job-hunt-copilot.mp4',
+    poster: '/media/job-hunt-copilot.webp',
+    caption: 'The dashboard during a run, with sample data. Agents type at their desks, walk to Main once they finish, then one agent’s results open.',
+    // Public edition: same dashboard and agent briefs, with personal data removed.
+    repo: 'https://github.com/lakshayshekhawat/personal-dashboard-public',
+    repoLabel: 'Code on GitHub (public edition)',
+  },
+  {
+    title: 'Hybrid Coach',
+    status: 'Shipped and in use',
+    what: 'Fitness apps showed my stats, but not what I actually did against my plan: which lifts, runs and swims, and how hard. Hybrid Coach shows each day’s sessions from the plan and logs sets, runs, swims, meals and a two-minute morning check-in.',
+    detail: 'The weekly review applies the plan’s progression and pain rules in code first; Claude only writes them up, and is told to say “not enough data” rather than guess. Plain HTML, CSS and JavaScript: no build step, server or API key.',
+    video: '/media/hybrid-coach.mp4',
+    poster: '/media/hybrid-coach.webp',
+    caption: 'The app with sample data: logging tonight’s gym session, the week’s trends, then the review the plan’s rules produce.',
+    repo: 'https://github.com/lakshayshekhawat/hybrid-coach',
+    repoLabel: 'Code on GitHub',
+  },
+];
 
 // Each card: the problem first, then what I built, then the decision that mattered.
 export const building = [
-  {
-    title: 'Training dashboard',
-    status: 'Shipped and in use',
-    what: 'Apple Health showed my stats, but not what I actually did: which exercises, runs and swims, and how hard. I log every session first, then combine it with my Apple Health data, so one view shows weekly volume, PRs and trends.',
-    detail: 'Each week an LLM reviews the full picture against adaptive training rules, so the plan for next week responds to how this one went.',
-    repo: '',
-  },
   {
     title: 'Ticket-to-LLM extension',
     status: 'Shipped and used in my support work',
