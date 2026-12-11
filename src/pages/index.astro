@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import Portrait from '../components/Portrait.astro';
 import Runner from '../components/Runner.astro';
 import { site } from '../data/site.js';
-import { work, featured, building, prds } from '../data/content.js';
+import { proof, work, featured, building, prds } from '../data/content.js';
 ---
 <Base showScore>
   <div class="wrap wrap-wide route">
@@ -34,6 +34,11 @@ import { work, featured, building, prds } from '../data/content.js';
             <div class="portrait-frame"><Portrait size={260} /></div>
           </div>
         </div>
+        <ul class="proof" aria-label="Highlights">
+          {proof.map((p) => (
+            <li><span class="proof-fig">{p.fig}</span><span class="proof-note">{p.note}</span></li>
+          ))}
+        </ul>
       </section>
 
       <section id="work" class="station" data-stop data-points="150">
@@ -265,6 +270,24 @@ import { work, featured, building, prds } from '../data/content.js';
     background: var(--surface-deep); display: flex; align-items: flex-end; justify-content: center; overflow: hidden;
   }
 
+  /* Numbers row under the hero: four true figures a hiring manager sees before scrolling. */
+  .proof {
+    list-style: none; margin: 8px 0 0; padding: 0;
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px;
+  }
+  .proof li {
+    display: flex; flex-direction: column; gap: 6px; padding: 18px 20px;
+    background: var(--card); border: 2px solid var(--line); border-top: 4px solid var(--marking); border-radius: 14px;
+  }
+  .proof-fig { font-family: var(--display); font-weight: 800; font-size: clamp(26px, 2.6vw, 34px); line-height: 1.05; letter-spacing: -0.02em; color: var(--ink); }
+  .proof-note { font-size: 16px; line-height: 1.4; color: var(--muted); }
+  @media (max-width: 1000px) { .proof { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 720px) {
+    .proof { gap: 10px; }
+    .proof li { padding: 14px 12px; }
+    .proof-fig { font-size: 20px; white-space: nowrap; }
+    .proof-note { font-size: 15px; }
+  }
   .stack-lg { display: flex; flex-direction: column; gap: 36px; }
   .stack-md { display: flex; flex-direction: column; gap: 22px; }
   /* Each card spans four rows of the grid (title, figure, story, link) so figures line up across a row.

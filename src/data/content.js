@@ -1,5 +1,13 @@
 // Home page content. Edit text here; the page picks it up on the next build.
 
+// The numbers row under the hero. Every figure is on the resume; keep the wording as careful as the case studies.
+export const proof = [
+  { fig: '70% → 90%', note: 'customer retention year over year, on the product I owned' },
+  { fig: '550+', note: 'live API automations on the product I own today' },
+  { fig: '~$450K', note: 'a year in billed build work, about 50 builds a month with 2 engineers' },
+  { fig: '12', note: 'engineers I led on the company’s only customer-facing product at the time' },
+];
+
 export const work = [
   {
     slug: 'bots-to-apis',
