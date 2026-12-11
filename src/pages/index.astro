@@ -73,24 +73,40 @@ import { proof, work, featured, building, prds } from '../data/content.js';
           <div class="exp-grid">
             <ol class="timeline">
               <li>
-                <span class="where">AVRL</span>
-                <span class="what">Product Owner for API automations since March 2025: about 50 customers and about 50 customer builds a month (roughly $450K a year in billed build work), delivered with 2 engineers. Before that, Product Owner for UI automations, the company's only customer-facing product at the time, leading a 12-engineer team while retention rose from 70% to 90%. Joined in 2023 as Technical Delivery Manager.</span>
+                <span class="where">AVRL<span class="when">2023 – now</span></span>
+                <span class="what">
+                  <span class="role"><b>Product Owner, API Automations</b> <span class="role-date">Mar 2025 – now</span></span>
+                  <span class="role"><b>Product Owner, UI Automations</b> <span class="role-date">Mar 2024 – Mar 2025</span></span>
+                  <span class="role"><b>Technical Delivery Manager</b> <span class="role-date">Mar 2023 – Mar 2024</span></span>
+                  <span class="desc">API Automations: about 50 customers and about 50 customer builds a month (roughly $450K a year in billed build work), delivered with 2 engineers. UI Automations: the company's only customer-facing product at the time; I led a 12-engineer team while retention rose from 70% to 90%.</span>
+                </span>
               </li>
               <li>
-                <span class="where">Flyhomes</span>
-                <span class="what">Process Associate, then Client Success Consultant. Guided US home buyers from onboarding to closing.</span>
+                <span class="where">Flyhomes<span class="when">2021 – 2023</span></span>
+                <span class="what">
+                  <span class="role"><b>Process Associate, then Client Success Consultant</b> <span class="role-date">Sep 2021 – Mar 2023</span></span>
+                  <span class="desc">Guided US home buyers from onboarding to closing, and redesigned the digital onboarding flow, lifting client satisfaction (CSAT) 8%.</span>
+                </span>
               </li>
               <li>
-                <span class="where">BYJU'S</span>
-                <span class="what">Business Development Associate in sales. Learned how customers actually decide to buy.</span>
+                <span class="where">BYJU'S<span class="when">2019 – 2021</span></span>
+                <span class="what">
+                  <span class="role"><b>Business Development Associate</b></span>
+                  <span class="desc">Sales. Learned how customers actually decide to buy.</span>
+                </span>
               </li>
               <li>
-                <span class="where">DailyObjects</span>
-                <span class="what">Front-end developer. Built parts of the e-commerce site in Angular and ran A/B tests on the UI.</span>
+                <span class="where">DailyObjects<span class="when">2018 – 2019</span></span>
+                <span class="what">
+                  <span class="role"><b>Front-end Developer</b></span>
+                  <span class="desc">Built parts of the e-commerce site in Angular and ran A/B tests on the UI.</span>
+                </span>
               </li>
               <li>
                 <span class="where">LNMIIT</span>
-                <span class="what">Studied computer science.</span>
+                <span class="what">
+                  <span class="role"><b>B.Tech, Computer Science</b></span>
+                </span>
               </li>
             </ol>
             <div class="stack-md">
@@ -320,7 +336,13 @@ import { proof, work, featured, building, prds } from '../data/content.js';
   }
   .timeline li:first-child { padding-top: 0; }
   .timeline .where { font-family: var(--display); font-weight: 700; font-size: 20px; color: var(--ink); }
-  .timeline .what { color: var(--ink-soft); }
+  /* Each entry: company and years on the left; job titles (with dates) on their own lines, then one short description. */
+  .timeline .when { display: block; font-weight: 600; font-size: 15px; color: var(--muted); }
+  .timeline .what { display: flex; flex-direction: column; gap: 2px; color: var(--ink-soft); }
+  .timeline .role { font-family: var(--display); font-size: 17px; line-height: 1.45; color: var(--ink); }
+  .timeline .role b { font-weight: 700; }
+  .timeline .role-date { font-weight: 500; color: var(--muted); white-space: nowrap; }
+  .timeline .desc { margin-top: 6px; }
   @media (max-width: 720px) { .timeline li { grid-template-columns: minmax(0, 1fr); } }
   /* The shipped side project: a static card (no link), text beside a looping clip of its dashboard. */
   .feature {
