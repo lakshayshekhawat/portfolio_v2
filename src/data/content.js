@@ -61,7 +61,7 @@ export const featured = [
     title: 'Hybrid Coach',
     status: 'Shipped and in use',
     what: 'Fitness apps showed my stats, but not what I actually did against my plan: which lifts, runs and swims, and how hard. Hybrid Coach shows each day’s sessions from the plan and logs sets, runs, swims, meals and a two-minute morning check-in.',
-    detail: 'The weekly review applies the plan’s progression and pain rules in code first; Claude only writes them up, and is told to say “not enough data” rather than guess. Plain HTML, CSS and JavaScript: no build step, server or API key.',
+    detail: 'The weekly review applies the plan’s progression and pain rules in code first; Claude only writes them up, and is told to say “not enough data” rather than guess.',
     video: '/media/hybrid-coach.mp4',
     poster: '/media/hybrid-coach.webp',
     caption: 'The app with sample data: logging tonight’s gym session, the week’s trends, then the review the plan’s rules produce.',
