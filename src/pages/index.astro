@@ -44,7 +44,7 @@ import { proof, work, featured, building, prds } from '../data/content.js';
       <section id="work" class="station" data-stop data-points="150">
         <span class="stop" aria-hidden="true">1</span>
         <div class="stack-lg">
-          <h2>Things I've shipped</h2>
+          <h2>Things I've <span class="hl">shipped</span></h2>
           <div class="work-grid">
           {work.map((w) => (
             <article class="story">
@@ -69,7 +69,7 @@ import { proof, work, featured, building, prds } from '../data/content.js';
       <section id="experience" class="station" data-stop data-points="150">
         <span class="stop" aria-hidden="true">2</span>
         <div class="stack-md">
-          <h2>How I got here</h2>
+          <h2>How I got <span class="hl">here</span></h2>
           <div class="exp-grid">
             <ol class="timeline">
               <li>
@@ -132,7 +132,7 @@ import { proof, work, featured, building, prds } from '../data/content.js';
         <span class="stop" aria-hidden="true">3</span>
         <div class="stack-lg">
           <div class="stack-md">
-            <h2>Side projects</h2>
+            <h2>Side <span class="hl">projects</span></h2>
             <p class="soft prose">Tools I build for my own problems, with AI coding tools.</p>
           </div>
           <article class="feature">
@@ -183,7 +183,7 @@ import { proof, work, featured, building, prds } from '../data/content.js';
       <section id="contact" class="station station-last" data-stop data-points="150">
         <span class="stop stop-finish" aria-hidden="true"></span>
         <div class="stack-md">
-          <h2 class="finish-title prose">Got a product problem worth solving? Let's talk.</h2>
+          <h2 class="finish-title prose">Got a product problem worth <span class="hl">solving</span>? Let's talk.</h2>
           {site.status && <p class="status"><span class="status-dot" aria-hidden="true"></span>{site.status}</p>}
           <p class="soft prose">I'm in Hyderabad and work with teams anywhere. Off the clock I read, write down ideas, and take long rides.</p>
           <ul class="contact">
@@ -304,6 +304,11 @@ import { proof, work, featured, building, prds } from '../data/content.js';
     .proof li { padding: 14px 12px; }
     .proof-fig { font-size: 20px; white-space: nowrap; }
     .proof-note { font-size: 15px; }
+  }
+  /* One word per section heading sits on a road-marking stripe: the site's heading signature. */
+  .hl {
+    background: linear-gradient(transparent 60%, var(--marking) 60%, var(--marking) 90%, transparent 90%);
+    padding: 0 0.08em; box-decoration-break: clone; -webkit-box-decoration-break: clone;
   }
   .stack-lg { display: flex; flex-direction: column; gap: 36px; }
   .stack-md { display: flex; flex-direction: column; gap: 22px; }
