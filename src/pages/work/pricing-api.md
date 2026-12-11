@@ -72,7 +72,7 @@ As long as a request arrives in the standard structure, a rate comes back. Behin
 | --- | --- |
 | One standard format instead of adapting to each shipper | We stopped bending to every shipper's API. The cost moved to the customer: some carriers had to build middleware to translate their shippers' requests. That they did it anyway was the clearest sign the product solved a real problem |
 | Run the carrier's existing rules and pricing engine, not a new pricing model | Rates came from the carrier's own rules and pricing engine, so carriers could trust them. It also meant the API was only as good as each carrier's rules |
-| Scope the first version to specific use cases, not a general platform | A narrow MVP, widened only as real requests came in |
+| Scope the first version to the use cases customers had asked for | A narrow MVP, widened only as real requests came in |
 | Build the Chrome extension on the same API | When carriers asked to use the rates internally, their account managers got one-click rates without us maintaining a second pricing path |
 
 ## How the extension came about
@@ -91,5 +91,5 @@ The API started as a way for shippers' systems to get quotes. Then carriers aske
 ## What I learned
 
 - In B2B, standardising means saying no to some customization. That's only worth it if the standard covers the question every customer is really asking.
-- Customers spending their own engineering time to adopt your API tells you more than any survey.
+- Carriers spent their own engineering time to adopt the API. That was the clearest sign it solved a real problem.
 - Customers found a second use we hadn't planned: internal rate checks. Building it on the same API kept one source of truth for pricing.

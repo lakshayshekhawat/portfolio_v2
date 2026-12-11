@@ -87,5 +87,5 @@ These are process outcomes. I didn't measure them as numbers, so I describe them
 ## What I learned
 
 - Getting every request into one place, with an owner and a visible status, had to come before any fairness rule could work.
-- A queue is a product. Who gets served first is a design decision, and leaving it undecided means the loudest customer decides.
+- Who gets served first is a design decision. Leave it undecided and the loudest customer decides.
 - Giving customers a choice about priority works better than making the choice for them.

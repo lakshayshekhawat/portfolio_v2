@@ -42,7 +42,7 @@ Reviewing the ticket queue by request type, I found bidding and pricing rule cha
 
 | Decision | Why |
 | --- | --- |
-| A guided, plain-English wizard instead of letting customers edit decision trees directly | Customers know their business rules, not our logic format. The wizard turns their answers into the tree, so an edit can't break the structure |
+| A guided, plain-English wizard instead of letting customers edit decision trees directly | Customers think in business rules; decision trees were our internal format. The wizard turns their answers into the tree, so an edit can't break the structure |
 | Changes take effect straight away | The whole point was removing the wait; a change that sat in a queue would just be a slower ticket |
 | Treat adoption as part of the launch | A self-service tool nobody uses doesn't remove a single ticket, so I onboarded customers onto it rather than just announcing it |
 
@@ -58,5 +58,5 @@ Reviewing the ticket queue by request type, I found bidding and pricing rule cha
 
 ## What I learned
 
-- The support queue is a product backlog in disguise. A ticket that keeps coming back is a feature request.
-- Self-service is only a win if customers actually use it. Adoption is part of the product, not something that happens after launch.
+- A ticket that keeps coming back is a feature request.
+- Self-service only cuts tickets if customers use it, so driving adoption was part of the launch.

@@ -65,7 +65,7 @@ APIs rarely returned everything the portal showed. For each gap I worked through
 
 - **API access wasn't always free.** Some TMS vendors charged for it. High-volume customers gained the most; for smaller ones, staying on-portal (where allowed) or bidding manually through an account manager could make more sense.
 - **Not every new build should be an API.** Where a TMS only allows API, new builds use it. Where both still work, the customer chooses between API and on-portal.
-- **Most carriers had never used an API.** I joined their calls and emails with TMS vendors and got credentials in place before engineering started, so engineering time went on building, not chasing access.
+- **Most carriers had never used an API.** I joined their calls and emails with TMS vendors and got credentials in place before engineering started, so engineers could build without waiting on access.
 
 <figure class="flow" role="img" aria-label="Two ways an API is used. Outgoing API, this migration: our automation runs on a hosted VM, the TMS API returns the loads, and the automation decides and bids using the customer's logic. Incoming API, instant quoting: a shipper's system sends a load to our endpoint, which needs no VM, and a quote is returned in the same call.">
   <div class="flow-branches">
@@ -104,5 +104,4 @@ APIs rarely returned everything the portal showed. For each gap I worked through
 
 ## What I learned
 
-- An API migration is as much about customer economics and readiness as about code.
-- Find the API gaps before the migration starts, not halfway through.
+- Check every automation for missing API fields before migrating it.
