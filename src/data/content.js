@@ -21,7 +21,7 @@ export const work = [
     slug: 'pricing-api',
     title: 'One rating API instead of a custom build per shipper',
     stat: '12 carriers',
-    statNote: 'use the API, and 6 use the extension',
+    statNote: 'use the API, some building their own middleware to adopt it; 6 use the extension',
     story:
       'Shippers with their own APIs each needed a custom quote integration. I proposed one standard rating API, then drove a Chrome extension when carriers wanted rates for their own teams.',
   },
