@@ -141,6 +141,7 @@ import { proof, work, featured, building, prds } from '../data/content.js';
               <h3>{featured.title}</h3>
               <p class="soft">{featured.what}</p>
               <p class="soft">{featured.dashboard}</p>
+              {featured.repo && <a class="repo-link" href={featured.repo} target="_blank" rel="noopener noreferrer">Code on GitHub (public edition)</a>}
             </div>
             <figure class="feature-media">
               <div class="clip">

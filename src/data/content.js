@@ -52,6 +52,8 @@ export const featured = {
   video: '/media/job-hunt-copilot.mp4',
   poster: '/media/job-hunt-copilot.webp',
   caption: 'The dashboard during a run, with sample data. Agents type at their desks, walk to Main once they finish, then one agent’s results open.',
+  // Public edition: same dashboard and agent briefs, with personal data removed.
+  repo: 'https://github.com/lakshayshekhawat/personal-dashboard-public',
 };
 
 // Each card: the problem first, then what I built, then the decision that mattered.
