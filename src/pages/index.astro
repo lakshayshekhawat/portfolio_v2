@@ -75,30 +75,24 @@ import { proof, work, featured, building, prds } from '../data/content.js';
               <li>
                 <span class="where">AVRL</span>
                 <span class="what">
-                  <span class="role"><b>Product Owner, API Automations</b></span>
-                  <span class="role"><b>Product Owner, UI Automations</b></span>
-                  <span class="role"><b>Technical Delivery Manager</b></span>
                   <span class="desc">API Automations: about 50 customers and about 50 customer builds a month (roughly $450K a year in billed build work), delivered with 2 engineers. UI Automations: the company's only customer-facing product at the time; I led a 12-engineer team while retention rose from 70% to 90%.</span>
                 </span>
               </li>
               <li>
                 <span class="where">Flyhomes</span>
                 <span class="what">
-                  <span class="role"><b>Process Associate, then Client Success Consultant</b></span>
                   <span class="desc">Guided US home buyers from onboarding to closing, and redesigned the digital onboarding flow, lifting client satisfaction (CSAT) 8%.</span>
                 </span>
               </li>
               <li>
                 <span class="where">BYJU'S</span>
                 <span class="what">
-                  <span class="role"><b>Business Development Associate</b></span>
                   <span class="desc">Sales. Learned how customers actually decide to buy.</span>
                 </span>
               </li>
               <li>
                 <span class="where">DailyObjects</span>
                 <span class="what">
-                  <span class="role"><b>Front-end Developer</b></span>
                   <span class="desc">Built parts of the e-commerce site in Angular and ran A/B tests on the UI.</span>
                 </span>
               </li>
@@ -344,11 +338,11 @@ import { proof, work, featured, building, prds } from '../data/content.js';
   }
   .timeline li:first-child { padding-top: 0; }
   .timeline .where { font-family: var(--display); font-weight: 700; font-size: 20px; color: var(--ink); }
-  /* Each entry: company on the left; job titles on their own lines, then one short description. */
+  /* Each entry: company on the left, one short description on the right (LNMIIT shows its degree). */
   .timeline .what { display: flex; flex-direction: column; gap: 2px; color: var(--ink-soft); }
   .timeline .role { font-family: var(--display); font-size: 17px; line-height: 1.45; color: var(--ink); }
   .timeline .role b { font-weight: 700; }
-  .timeline .desc { margin-top: 6px; }
+  .timeline .role + .desc { margin-top: 6px; }
   @media (max-width: 720px) { .timeline li { grid-template-columns: minmax(0, 1fr); } }
   /* Side projects with a clip: text (and a code link) beside a looping clip. */
   .feature {
