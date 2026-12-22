@@ -1,0 +1,72 @@
+---
+// A built project with a looping clip: text (and a code link) beside the clip.
+// Used on the home page and on /projects/. Clips use sample data or my own public content only.
+const { f } = Astro.props;
+---
+<article class="feature">
+  <div class="feature-text">
+    <p class="chip chip-shipped">{f.status}</p>
+    <h3>{f.title}</h3>
+    <p class="soft">{f.what}</p>
+    <p class="soft">{f.detail}</p>
+    {f.repo && <a class="repo-link" href={f.repo} target="_blank" rel="noopener noreferrer">{f.repoLabel}<span class="sr-only">: {f.title}</span></a>}
+  </div>
+  <figure class="feature-media">
+    <div class="clip" data-clip-box>
+      <video muted loop playsinline preload="metadata" width="1280" height="720" poster={f.poster}>
+        <source src={f.video} type="video/mp4" />
+      </video>
+      <button class="clip-toggle" type="button"><span data-clip-label>Play</span><span class="sr-only"> the {f.title} clip</span></button>
+    </div>
+    <figcaption class="muted">{f.caption}</figcaption>
+  </figure>
+</article>
+
+<style>
+  .feature {
+    display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 28px 36px; align-items: center;
+    padding: 26px; background: var(--card); border: 2px solid var(--ink); border-radius: 16px;
+  }
+  .feature-text { display: flex; flex-direction: column; gap: 12px; }
+  .feature-text p { font-size: 17px; line-height: 1.55; max-width: 62ch; }
+  .feature-media { margin: 0; display: flex; flex-direction: column; gap: 10px; }
+  .clip { position: relative; border: 2px solid var(--ink); border-radius: 12px; overflow: hidden; background: var(--surface-soft); }
+  .clip video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+  .clip-toggle {
+    position: absolute; right: 10px; bottom: 10px; min-width: 44px; min-height: 44px; padding: 0 14px;
+    border: 2px solid var(--ink); border-radius: 10px; background: var(--card); color: var(--ink);
+    font-family: var(--display); font-weight: 700; font-size: 15px; cursor: pointer;
+  }
+  .clip-toggle:hover { background: var(--ink); color: var(--paper); }
+  .feature-media figcaption { font-size: 15px; line-height: 1.45; }
+  @media (max-width: 1000px) { .feature { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 720px) { .feature { padding: 20px 18px; } }
+</style>
+
+<script>
+  // Each clip loops only while on screen, never starts by itself under reduced motion,
+  // and its button pauses or plays it (WCAG 2.2.2).
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll<HTMLElement>('[data-clip-box]').forEach((box) => {
+    const clip = box.querySelector('video');
+    const clipBtn = box.querySelector('button');
+    const clipLabel = box.querySelector<HTMLElement>('[data-clip-label]');
+    if (!clip || !clipBtn || !clipLabel) return;
+    let wanted = !reduce;
+    const label = () => {
+      clipLabel.textContent = clip.paused ? 'Play' : 'Pause';
+    };
+    clip.addEventListener('play', label);
+    clip.addEventListener('pause', label);
+    clipBtn.addEventListener('click', () => {
+      wanted = clip.paused;
+      if (wanted) clip.play().catch(() => {});
+      else clip.pause();
+    });
+    new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting && wanted) clip.play().catch(() => {});
+      else clip.pause();
+    }).observe(clip);
+    label();
+  });
+</script>

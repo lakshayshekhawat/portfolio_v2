@@ -73,6 +73,27 @@ p { margin: 0; }
 .btn-line { color: var(--ink); }
 .btn-line:hover { background: var(--ink); color: var(--paper); }
 
+/* One word per section heading sits on a road-marking stripe: the site's heading signature. */
+.hl {
+  background: linear-gradient(transparent 60%, var(--marking) 60%, var(--marking) 90%, transparent 90%);
+  padding: 0 0.08em; box-decoration-break: clone; -webkit-box-decoration-break: clone;
+}
+.stack-md { display: flex; flex-direction: column; gap: 22px; }
+
+/* "Back to the route" links on the inner pages. */
+.back { font-family: var(--display); font-size: 16px; }
+.back a { display: inline-flex; align-items: center; min-height: 44px; }
+.back-end { margin-top: 56px; }
+
+/* Project cards (home page and /projects/): status chip and the 44px text link. */
+.chip {
+  align-self: flex-start; padding: 2px 10px; border-radius: 8px;
+  background: var(--surface-deep); color: var(--ink);
+  font-family: var(--display); font-weight: 700; font-size: 14px; line-height: 1.6;
+}
+.chip.chip-shipped { background: var(--highlight); }
+.repo-link { display: inline-flex; align-items: center; min-height: 44px; align-self: flex-start; }
+
 @media (max-width: 720px) {
   :root { --road-w: 36px; --road-gap: 18px; }
   body { font-size: 18px; }

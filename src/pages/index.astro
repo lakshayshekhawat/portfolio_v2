@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Portrait from '../components/Portrait.astro';
 import Runner from '../components/Runner.astro';
+import FeatureClip from '../components/FeatureClip.astro';
 import { site } from '../data/site.js';
 import { proof, work, featured, building, prds } from '../data/content.js';
 ---
@@ -126,29 +127,10 @@ import { proof, work, featured, building, prds } from '../data/content.js';
         <span class="stop" aria-hidden="true">3</span>
         <div class="stack-lg">
           <div class="stack-md">
-            <h2>Side <span class="hl">projects</span></h2>
-            <p class="soft prose">Tools I build for my own problems, with AI coding tools.</p>
+            <h2>Things I've <span class="hl">built</span></h2>
+            <p class="soft prose">Tools I build for my own problems, fast, with AI coding tools.</p>
           </div>
-          {featured.map((f) => (
-            <article class="feature">
-              <div class="feature-text">
-                <p class="chip chip-shipped">{f.status}</p>
-                <h3>{f.title}</h3>
-                <p class="soft">{f.what}</p>
-                <p class="soft">{f.detail}</p>
-                {f.repo && <a class="repo-link" href={f.repo} target="_blank" rel="noopener noreferrer">{f.repoLabel}<span class="sr-only">: {f.title}</span></a>}
-              </div>
-              <figure class="feature-media">
-                <div class="clip" data-clip-box>
-                  <video muted loop playsinline preload="metadata" width="1280" height="720" poster={f.poster}>
-                    <source src={f.video} type="video/mp4" />
-                  </video>
-                  <button class="clip-toggle" type="button"><span data-clip-label>Play</span><span class="sr-only"> the {f.title} clip</span></button>
-                </div>
-                <figcaption class="muted">{f.caption}</figcaption>
-              </figure>
-            </article>
-          ))}
+          {featured.map((f) => <FeatureClip f={f} />)}
           <div class="builds">
             {building.map((b) => (
               <article class="build">
@@ -160,6 +142,7 @@ import { proof, work, featured, building, prds } from '../data/content.js';
               </article>
             ))}
           </div>
+          <a class="repo-link" href="/projects/">See more things I've built</a>
           <div class="stack-md">
             <h3>Course work: PRDs from the Rethink Systems PM program (Top Performer, 2024)</h3>
             <a class="repo-link" href="/media/rethink-top-performer-certificate.webp" target="_blank" rel="noopener noreferrer">See the Top Performer certificate</a>
@@ -302,13 +285,7 @@ import { proof, work, featured, building, prds } from '../data/content.js';
     .proof-fig { font-size: 20px; white-space: nowrap; }
     .proof-note { font-size: 15px; }
   }
-  /* One word per section heading sits on a road-marking stripe: the site's heading signature. */
-  .hl {
-    background: linear-gradient(transparent 60%, var(--marking) 60%, var(--marking) 90%, transparent 90%);
-    padding: 0 0.08em; box-decoration-break: clone; -webkit-box-decoration-break: clone;
-  }
   .stack-lg { display: flex; flex-direction: column; gap: 36px; }
-  .stack-md { display: flex; flex-direction: column; gap: 22px; }
   /* Each card spans four rows of the grid (title, figure, story, link) so figures line up across a row.
      The whole card is the link (stretched ::after on the one anchor), with the same 2px ink border as the buttons. */
   .story {
@@ -345,33 +322,6 @@ import { proof, work, featured, building, prds } from '../data/content.js';
   .timeline .role b { font-weight: 700; }
   .timeline .role + .desc { margin-top: 6px; }
   @media (max-width: 720px) { .timeline li { grid-template-columns: minmax(0, 1fr); } }
-  /* Side projects with a clip: text (and a code link) beside a looping clip. */
-  .feature {
-    display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 28px 36px; align-items: center;
-    padding: 26px; background: var(--card); border: 2px solid var(--ink); border-radius: 16px;
-  }
-  .feature-text { display: flex; flex-direction: column; gap: 12px; }
-  .feature-text p { font-size: 17px; line-height: 1.55; max-width: 62ch; }
-  .feature-text .chip, .build .chip {
-    align-self: flex-start; padding: 2px 10px; border-radius: 8px;
-    background: var(--surface-deep); color: var(--ink);
-    font-family: var(--display); font-weight: 700; font-size: 14px; line-height: 1.6;
-  }
-  .chip.chip-shipped { background: var(--highlight); }
-  .feature-media { margin: 0; display: flex; flex-direction: column; gap: 10px; }
-  .clip { position: relative; border: 2px solid var(--ink); border-radius: 12px; overflow: hidden; background: var(--surface-soft); }
-  .clip video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
-  .clip-toggle {
-    position: absolute; right: 10px; bottom: 10px; min-width: 44px; min-height: 44px; padding: 0 14px;
-    border: 2px solid var(--ink); border-radius: 10px; background: var(--card); color: var(--ink);
-    font-family: var(--display); font-weight: 700; font-size: 15px; cursor: pointer;
-  }
-  .clip-toggle:hover { background: var(--ink); color: var(--paper); }
-  .feature-media figcaption { font-size: 15px; line-height: 1.45; }
-  @media (max-width: 1000px) { .feature { grid-template-columns: minmax(0, 1fr); } }
-  @media (max-width: 720px) { .feature { padding: 20px 18px; } }
-
-  .repo-link { display: inline-flex; align-items: center; min-height: 44px; align-self: flex-start; }
   .build h3 { font-size: 21px; }
   .build p { font-size: 17px; line-height: 1.55; max-width: 70ch; }
   .prd-list { list-style: none; margin: 0; padding: 0; }
@@ -557,29 +507,4 @@ import { proof, work, featured, building, prds } from '../data/content.js';
   if (stationsEl && 'ResizeObserver' in window) new ResizeObserver(remeasure).observe(stationsEl);
   measure();
   check();
-
-  // Side-project clips: each loops only while on screen, never starts by itself under reduced motion,
-  // and its button pauses or plays it (WCAG 2.2.2).
-  document.querySelectorAll<HTMLElement>('[data-clip-box]').forEach((box) => {
-    const clip = box.querySelector('video');
-    const clipBtn = box.querySelector('button');
-    const clipLabel = box.querySelector<HTMLElement>('[data-clip-label]');
-    if (!clip || !clipBtn || !clipLabel) return;
-    let wanted = !reduce;
-    const label = () => {
-      clipLabel.textContent = clip.paused ? 'Play' : 'Pause';
-    };
-    clip.addEventListener('play', label);
-    clip.addEventListener('pause', label);
-    clipBtn.addEventListener('click', () => {
-      wanted = clip.paused;
-      if (wanted) clip.play().catch(() => {});
-      else clip.pause();
-    });
-    new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting && wanted) clip.play().catch(() => {});
-      else clip.pause();
-    }).observe(clip);
-    label();
-  });
 </script>

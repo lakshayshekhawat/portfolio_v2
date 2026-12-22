@@ -13,6 +13,7 @@ interface Props {
 const { title, description = site.description, showScore = false } = Astro.props;
 const pageTitle = title ? `${title} | ${site.name}` : `${site.name}, Product Manager`;
 const onWork = Astro.url.pathname.startsWith('/work/');
+const onProjects = Astro.url.pathname.startsWith('/projects');
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL('/og.png', Astro.site);
 const person = {
@@ -59,7 +60,7 @@ const person = {
         <nav aria-label="Main">
           <a href="/#work" aria-current={onWork ? 'page' : undefined}>Work</a>
           <a href="/#experience">About</a>
-          <a href="/#more">Side projects</a>
+          <a href="/#more" aria-current={onProjects ? 'page' : undefined}>Things I've built</a>
           <a href="/#contact">Contact</a>
           <a href={site.resume} download>Resume</a>
         </nav>

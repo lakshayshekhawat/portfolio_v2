@@ -70,6 +70,20 @@ export const featured = [
   },
 ];
 
+// The /projects/ page ("See more things I've built"): same card as `featured`.
+export const moreBuilt = [
+  {
+    title: 'Reel Studio',
+    status: 'Built and in use for my own reels',
+    what: 'I run Instagram pages and wanted to go from a rough idea to a post-ready file in one place. Reel Studio is a local web app that turns an idea, clips and photos into a script, a voiceover in my own cloned voice, and a finished reel, carousel or post.',
+    detail: 'Renders are slow on my laptop, so the app shows four key frames to approve before it renders any video, and runs one render at a time. It uses Gemini when a key is set and falls back to local models when not, and always shows which engine and voice it is using.',
+    video: '/media/reel-studio.mp4',
+    poster: '/media/reel-studio.webp',
+    caption: 'One of my own reels in the app: the rough idea and the script it became, the four key frames to approve, then the finished reel playing.',
+    repo: '',
+  },
+];
+
 // Each card: the problem first, then what I built, then the decision that mattered.
 export const building = [
   {

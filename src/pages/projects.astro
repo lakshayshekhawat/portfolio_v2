@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import FeatureClip from '../components/FeatureClip.astro';
+import { moreBuilt } from '../data/content.js';
+---
+<Base title="More things I've built" description="More tools Lakshay Shekhawat has built for his own problems, with AI coding tools.">
+  <div class="wrap projects-page">
+    <p class="back"><a href="/#more">Back to the route</a></p>
+    <header class="stack-md">
+      <h1>More things I've <span class="hl">built</span></h1>
+      <p class="soft prose">More tools I build for my own problems, fast, with AI coding tools.</p>
+    </header>
+    <div class="list">
+      {moreBuilt.map((f) => <FeatureClip f={f} />)}
+    </div>
+    <p class="back back-end"><a href="/#more">Back to the route</a></p>
+  </div>
+</Base>
+
+<style>
+  .projects-page { padding-top: 40px; padding-bottom: 80px; }
+  .projects-page h1 { font-size: clamp(44px, 7vw, 72px); line-height: 0.98; margin-top: 32px; }
+  .projects-page header { margin-bottom: 40px; }
+  .list { display: flex; flex-direction: column; gap: 36px; }
+</style>
