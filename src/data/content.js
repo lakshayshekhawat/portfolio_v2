@@ -60,8 +60,8 @@ export const featured = [
   {
     title: 'Hybrid Coach',
     status: 'Shipped and in use',
-    what: 'Fitness apps showed my stats, but not what I actually did against my plan: which lifts, runs and swims, and how hard. Hybrid Coach shows each day’s sessions from the plan and logs sets, runs, swims, meals and a 20-second morning check-in.',
-    detail: 'The weekly rules report applies the plan’s progression and pain rules in code, with no AI, and names the rule behind every change. Editing the plan runs a rule check too, such as a warning when a week has no rest day.',
+    what: 'Fitness apps showed my stats, but not what I actually did against my plan. Hybrid Coach is one log and one weekly load across lifting, running, swimming and cycling: an editable plan, each day’s sessions, meals and a 20-second morning check-in. Every weekly change comes from a named rule worked out in code, not by AI.',
+    detail: 'I scoped it as a full product with a PRD: a Supabase backend with email and Google sign-in, per-user data security, rate limits, offline logging that syncs later, export, account deletion with a 7-day undo, and encrypted daily backups. The paid Plus tier, where Claude explains the rules report and re-plans the month, is designed and behind a demand test: I build billing and AI once 100 people confirm on the waitlist.',
     video: '/media/hybrid-coach.mp4',
     poster: '/media/hybrid-coach.webp',
     caption: 'The app with sample data: logging tonight’s gym session, the editable plan and its rule check, the week’s trends, then last week’s rules report.',
